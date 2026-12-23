@@ -6,7 +6,7 @@
         <div class="th-option-top-hdr">
             <div class="col-1">
                 <div class="logo-img">
-                <a target="_blank" href="<?php echo $theme_header['theme_brand_url']; ?>/?wp=oneline-lite" class=""> <span class="logo-image"><img src="<?php echo esc_url(get_template_directory_uri()); ?>/inc/th-option/assets/images/icon.png"/><?php echo $theme_header['theme_brand']; ?></span></a>
+                <a target="_blank" href="<?php echo esc_url( $theme_header['theme_brand_url'] . '/?wp=oneline-lite' ); ?>" class=""> <span class="logo-image"><img src="<?php echo esc_url(get_template_directory_uri()); ?>/inc/th-option/assets/images/icon.png" alt=""/><?php echo $theme_header['theme_brand']; ?></span></a>
             </div>
             </div>
             <div class="col-2">
@@ -15,16 +15,16 @@
                     <span><?php echo $theme_header['welcome_desc']; ?></span>
                 </div>
                 <span class="version"><?php echo $theme_header['v']; ?></span>
-                <span><?php echo _e('FREE THEME','oneline-lite'); ?></span>
+                <span><?php esc_html_e('FREE THEME','oneline-lite'); ?></span>
             </div>
         </div>
-        <div class="th-option-bottom-hdr">
-            <a class="tablinks active" onclick="openTab(event, 'Welcome')"><?php _e('Welcome','oneline-lite');?></a>
-            <a class="tablinks" onclick="openTab(event, 'Recommended-Plugin')"><?php _e('Recommended Plugin','oneline-lite');?> </a>
-            <a class="tablinks" onclick="openTab(event, 'Import-Demo-Content')"><?php _e('Demo Import','oneline-lite');?> </a>
-            <a class="tablinks get-child" onclick="openTab(event, 'Get-Child-Theme')"><?php _e('Get Child Theme','oneline-lite');?></a>
-            <a class="tablinks" onclick="openTab(event, 'Free-Vs-Pro')"><?php _e('Free Vs Pro','oneline-lite');?></a>
-            <a class="tablinks" onclick="openTab(event, 'Help')"><?php _e('Help','oneline-lite');?></a>
+        <div class="th-option-bottom-hdr" role="tablist">
+            <button type="button" class="tablinks active" role="tab" id="tab-Welcome" aria-controls="Welcome" aria-selected="true"><?php _e('Welcome','oneline-lite');?></button>
+            <button type="button" class="tablinks" role="tab" id="tab-Recommended-Plugin" aria-controls="Recommended-Plugin" aria-selected="false"><?php _e('Recommended Plugin','oneline-lite');?></button>
+            <button type="button" class="tablinks" role="tab" id="tab-Import-Demo-Content" aria-controls="Import-Demo-Content" aria-selected="false"><?php _e('Demo Import','oneline-lite');?></button>
+            <button type="button" class="tablinks get-child" role="tab" id="tab-Get-Child-Theme" aria-controls="Get-Child-Theme" aria-selected="false"><?php _e('Get Child Theme','oneline-lite');?></button>
+            <button type="button" class="tablinks" role="tab" id="tab-Free-Vs-Pro" aria-controls="Free-Vs-Pro" aria-selected="false"><?php _e('Free Vs Pro','oneline-lite');?></button>
+            <button type="button" class="tablinks" role="tab" id="tab-Help" aria-controls="Help" aria-selected="false"><?php _e('Help','oneline-lite');?></button>
 
         </div>
     </div>
@@ -44,21 +44,21 @@
         
 
         <!-- Tab content -->
-        <div id="Welcome" class="tabcontent active">
+        <div id="Welcome" class="tabcontent active" role="tabpanel" aria-labelledby="tab-Welcome">
             <div class="rp-two-column welcome-tabs">
-        <?php include('welcome.php' ); ?>
+        <?php include __DIR__ . '/welcome.php'; ?>
 
             </div> <!-- close twocolumn -->
         </div>
 
 
-          <div id="Import-Demo-Content" class="tabcontent">
+          <div id="Import-Demo-Content" class="tabcontent" role="tabpanel" aria-labelledby="tab-Import-Demo-Content">
 
             <div class="rp-two-column">
 
                 <div class="rcp theme_link th-row import-demo">
                     <div class="import-image">
-                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/inc/th-option/assets/images/import.png">
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/inc/th-option/assets/images/import.png" alt="">
                     </div>
                 <div class="title-plugin">
                 <h3><?php _e('Click Here To Import Demo Content','oneline-lite'); ?></h3>
@@ -78,35 +78,33 @@
         
         </div>
 
-        <div id="Recommended-Plugin" class="tabcontent">
+        <div id="Recommended-Plugin" class="tabcontent" role="tabpanel" aria-labelledby="tab-Recommended-Plugin">
             <div class="rp-two-column">
             <?php $this->plugin_install(); ?>
             </div>
         </div>
 
 
-            <div id="Free-Vs-Pro" class="tabcontent">
+            <div id="Free-Vs-Pro" class="tabcontent" role="tabpanel" aria-labelledby="tab-Free-Vs-Pro">
                 <div class="rp-two-column">
-                    <?php include('free-pro.php' ); ?>
+                    <?php include __DIR__ . '/free-pro.php'; ?>
 
                 </div>
             </div>
 
 
-            <div id="Get-Child-Theme" class="tabcontent">
+            <div id="Get-Child-Theme" class="tabcontent" role="tabpanel" aria-labelledby="tab-Get-Child-Theme">
                 <div class="rp-two-column">
-                    <?php //require ONELINE_LITE_THEME_DIR . 'inc/th-option/get-child-theme.php'; ?>
-
-                    <?php require_once( trailingslashit( get_template_directory() ) . 'inc/th-option/get-child-theme.php'); ?>
+                    <?php include __DIR__ . '/get-child-theme.php'; ?>
 
 
 
                 </div>
             </div>
 
-    <div id="Help" class="tabcontent">
+    <div id="Help" class="tabcontent" role="tabpanel" aria-labelledby="tab-Help">
         <div class="rp-two-column">
-                    <?php include('need-help.php' ); ?>
+                    <?php include __DIR__ . '/need-help.php'; ?>
 
         </div>
     </div>
@@ -118,7 +116,7 @@
 
 <div class="sidebar-wrap">
     <div class="sidebar">
-    <?php include('sidebar.php' ); ?>
+    <?php include __DIR__ . '/sidebar.php'; ?>
     </div>
 </div>
 

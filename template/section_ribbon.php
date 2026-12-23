@@ -1,22 +1,13 @@
-<!---RIBBON SECTION START- -->
+<!-- RIBBON SECTION START -->
 <?php
 if(!oneline_lite_checkbox_filter('ribbon','section_on_off')) :
 if( shortcode_exists( 'themehunk-customizer-oneline-lite' ) ) {
 $heading = get_theme_mod('ribbon_heading','');
 $ribbon_button_text = get_theme_mod('ribbon_button_text','');
-$oneline_plx = get_theme_mod('parallax_opt');
-if($oneline_plx =='' || $oneline_plx =='0'){  
-$prlx_class = 'parallax-lite';
-$prlx_data_center = 'background-position: 50% 0px';
-$prlx_top_bottom = 'background-position: 50% -100px;';
-}else{
-$prlx_class = ''; 
-$prlx_data_center = '';
-$prlx_top_bottom =''; 
-}  
+$ribbon_image = get_theme_mod( 'ribbon_bg_image' );
 ?>
-<div class="ribbon-wrapper <?php echo $prlx_class;?>">
-<section id="ribbon" data-center="<?php echo esc_attr($prlx_data_center);?>" data-top-bottom="<?php echo esc_attr($prlx_top_bottom);?>" style="background: url('<?php echo esc_attr(get_theme_mod('ribbon_bg_image')); ?>')" >
+<div class="ribbon-wrapper<?php echo oneline_lite_parallax_enabled() ? ' parallax-lite' : ''; ?>">
+<section id="ribbon" <?php oneline_lite_parallax_data(); ?><?php echo $ribbon_image ? ' style="background: url(\'' . esc_url( $ribbon_image ) . '\')"' : ''; ?>>
             <div class="container">
                 <div class="ribon-box ">
                     <div class="ribbon-content wow thunk-fadeInLeft" data-wow-delay="0s">

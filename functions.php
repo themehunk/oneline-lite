@@ -3,92 +3,91 @@ if ( ! isset( $content_width ) ) {
   $content_width = 1170;
 }
 
+if ( ! defined( 'ONELINE_LITE_VERSION' ) ) {
+	define( 'ONELINE_LITE_VERSION', wp_get_theme( get_template() )->get( 'Version' ) );
+}
+
 function oneline_lite_setup() {
-load_theme_textdomain('oneline-lite', get_template_directory() . '/languages');
+	load_theme_textdomain( 'oneline-lite', get_template_directory() . '/languages' );
 
-// Add RSS feed links to <head> for posts and comments.
-    add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'html5', array( 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
+	add_theme_support( 'customize-selective-refresh-widgets' );
 
-    /*
-     * Switch default core markup for search form, comment form, and comments
-     * to output valid HTML5.
-     */
-    add_theme_support( 'html5', array('comment-form', 'comment-list', 'gallery', 'caption'
-    ) );
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => 60,
+			'width'       => 225,
+			'flex-height' => true,
+			'flex-width'  => true,
+		)
+	);
 
-    // Add support for Block Styles.
-        add_theme_support( 'wp-block-styles' );
+	add_theme_support( 'post-thumbnails' );
+	add_image_size( 'oneline-lite-custom-blog', 275, 184, true );
+	add_image_size( 'oneline-lite-recent-post', 90, 90, true );
+	add_image_size( 'oneline-releted-post-thumb', 244, 164, true );
 
-        // Enqueue editor styles.
-        add_editor_style( 'block-editor.css' );
-    
+	// WooCommerce.
+	add_theme_support( 'woocommerce' );
+	add_theme_support( 'wc-product-gallery-zoom' );
+	add_theme_support( 'wc-product-gallery-lightbox' );
+	add_theme_support( 'wc-product-gallery-slider' );
 
-    /*
-   * Let WordPress manage the document title.
-   * By adding theme support, we declare that this theme does not use a
-   * hard-coded <title> tag in the document head, and expect WordPress to
-   * provide it for us.
-   */
- add_theme_support( 'title-tag' );
+	// Block editor.
+	add_theme_support( 'wp-block-styles' );
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'custom-spacing' );
+	add_theme_support( 'custom-line-height' );
+	add_theme_support( 'custom-units' );
+	add_theme_support( 'link-color' );
+	add_theme_support( 'border' );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'css/custom-editor-style.css' );
+	add_theme_support( 'editor-color-palette', oneline_lite_color_palette() );
+	add_theme_support(
+		'editor-font-sizes',
+		array(
+			array(
+				'name' => __( 'Small', 'oneline-lite' ),
+				'slug' => 'small',
+				'size' => 13,
+			),
+			array(
+				'name' => __( 'Normal', 'oneline-lite' ),
+				'slug' => 'normal',
+				'size' => 15,
+			),
+			array(
+				'name' => __( 'Large', 'oneline-lite' ),
+				'slug' => 'large',
+				'size' => 24,
+			),
+			array(
+				'name' => __( 'Huge', 'oneline-lite' ),
+				'slug' => 'huge',
+				'size' => 40,
+			),
+		)
+	);
 
-     add_theme_support( 'custom-logo', array(
-    'height'      => 60,
-    'width'       => 225,
-    'flex-height' => true,
-  ) );
+	add_theme_support(
+		'custom-header',
+		array(
+			'width'       => 1600,
+			'height'      => 450,
+			'flex-height' => true,
+			'flex-width'  => true,
+			'uploads'     => true,
+			'header-text' => false,
+		)
+	);
+	add_theme_support( 'custom-background', array( 'default-color' => 'f7f7f7' ) );
 
-  add_theme_support('post-thumbnails');
-    /* Set the image size by cropping the image */
-      /* Set the image size by cropping the image */
-   add_image_size( 'oneline-lite-custom-blog', 275, 184, true );
-   add_image_size( 'oneline-lite-recent-post', 90, 90, true );
-   add_image_size( 'oneline-releted-post-thumb', 244, 164, true );
-
-
-        /* woocommerce support */
-        add_theme_support( 'woocommerce' );
-        // Add support for Block Styles.
-        add_theme_support( 'wp-block-styles' );
-
-        // Add support for full and wide align images.
-        add_theme_support( 'align-wide' );
-
-        // Add support for editor styles.
-        add_theme_support( 'editor-styles' );
-
-        // Enqueue editor styles.
-        add_editor_style( 'style-editor.css' );
-
-        add_editor_style( 'editor.css' );
-
-        // Add support for responsive embedded content.
-        add_theme_support( 'responsive-embeds' );
-
-        add_theme_support( 'custom-spacing' );
-// post-header image
-$defaults = array(
-    'default-image'          => '',
-    'width'                  => 0,
-    'height'                 => 0,
-    'flex-height'            => false,
-    'flex-width'             => false,
-    'uploads'                => true,
-    'random-default'         => false,
-    'header-text'            => false,
-    'default-text-color'     => '',
-    'wp-head-callback'       => '',
-    'admin-head-callback'    => '',
-    'admin-preview-callback' => '',
-);
-add_theme_support( 'custom-header', $defaults );  
-add_editor_style( 'custom-editor-style.css' );
-$args = array(
-  'default-color' => 'f7f7f7',
-);
-add_theme_support( 'custom-background', $args );
-add_editor_style( 'css/custom-editor-style.css' );
-
-// Recommend plugins
+	// Recommend plugins
         add_theme_support( 'recommend-plugins', array(
 
             'themehunk-customizer' => array(
@@ -168,128 +167,141 @@ add_action( 'after_setup_theme', 'oneline_lite_setup' );
 require_once( get_template_directory() . '/inc/include.php' );
 
 /**
- * Enqueue scripts and styles for the front end.
+ * Whether the home page section libraries (slider, testimonials) are needed.
  *
+ * @return bool
  */
-function oneline_lite_scripts(){
-// Add Genericons font, used in the main stylesheet.
-$oneline_lite_animation = get_theme_mod('oneline-lite_animation_disable');
-// Add Genericons font, used in the main stylesheet.
-if($oneline_lite_animation =='' || $oneline_lite_animation =='0'){
-wp_enqueue_style( 'animate', get_template_directory_uri() . '/css/animate.css', array(), '1.0.0' );
-}
-wp_enqueue_style( 'shopline-fontawesome', get_template_directory_uri() . '/css/font-awesome/css/fontawesome-all.css', array(), '1.0.0' );
-wp_enqueue_style( 'shopline-fontawesome-old', get_template_directory_uri() . '/css/font-awesome/css/font-awesome.css', array(), '1.0.0' );
-wp_enqueue_style( 'bx-slider', get_template_directory_uri() . '/css/bxslider.css', array(), '1.0.0' );
-  wp_enqueue_style('oneline-lite-style', get_stylesheet_uri());
-  wp_add_inline_style( 'oneline-lite-style', oneline_lite_header() );
-
-  // inline css
-    wp_enqueue_script( 'classie', get_template_directory_uri() . '/js/classie.js', array( 'jquery' ), '', false );
-    wp_enqueue_script( 'wow', get_template_directory_uri() . '/js/wow.js', array( 'jquery' ), '', true );
-    wp_enqueue_script( 'jquery-flexslider', get_template_directory_uri() . '/js/jquery.flexslider.js', array( 'jquery' ), '', true );
-    wp_enqueue_script( 'jquery-bxslider', get_template_directory_uri() . '/js/jquery.bxslider.js', array( 'jquery' ), '', true );
-    wp_enqueue_script( 'skrollr', get_template_directory_uri() . '/js/skrollr.js', array( 'jquery' ), '', true );
-     wp_enqueue_script( 'imagesloaded' );
-  wp_enqueue_script( 'oneline-lite-custom', get_template_directory_uri() . '/js/custom.js', array( 'jquery' ), '', true );
-
-
-  // Comment reply
-  if (is_singular() && get_option('thread_comments')){
-    wp_enqueue_script('comment-reply');
-  }
+function oneline_lite_needs_section_assets() {
+	return (bool) apply_filters( 'oneline_lite_load_section_assets', is_page_template( 'home-template.php' ) );
 }
 
+/**
+ * Whether scroll animation is needed: on the home page template and on
+ * content that uses the "wow" class.
+ *
+ * @return bool
+ */
+function oneline_lite_needs_animation() {
+	$needed = is_page_template( 'home-template.php' );
+	if ( ! $needed && is_singular() ) {
+		$post   = get_queried_object();
+		$needed = $post instanceof WP_Post && preg_match( '/\bwow\b/', $post->post_content );
+	}
+	return ! get_theme_mod( 'oneline-lite_animation_disable' ) && apply_filters( 'oneline_lite_load_animation', $needed );
+}
+
+/**
+ * Enqueue scripts and styles for the front end.
+ */
+function oneline_lite_scripts() {
+	$uri    = get_template_directory_uri();
+	$ver    = ONELINE_LITE_VERSION;
+	$min    = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
+	$footer = array(
+		'in_footer' => true,
+		'strategy'  => 'defer',
+	);
+
+	// Registered for child themes that depend on the handle; the theme does not use it.
+	wp_register_script( 'classie', $uri . '/js/classie.js', array( 'jquery' ), $ver, $footer );
+
+	if ( oneline_lite_needs_animation() ) {
+		wp_enqueue_style( 'animate', $uri . '/css/animate' . $min . '.css', array(), $ver );
+		wp_enqueue_script( 'wow', $uri . '/js/wow' . $min . '.js', array( 'jquery' ), $ver, $footer );
+	}
+	wp_enqueue_style( 'shopline-fontawesome', $uri . '/css/font-awesome/css/fontawesome-all' . $min . '.css', array(), $ver );
+	wp_enqueue_style( 'shopline-fontawesome-old', $uri . '/css/font-awesome/css/font-awesome' . $min . '.css', array(), $ver );
+
+	if ( oneline_lite_needs_section_assets() ) {
+		wp_enqueue_style( 'bx-slider', $uri . '/css/bxslider.css', array(), $ver );
+		wp_enqueue_script( 'jquery-flexslider', $uri . '/js/jquery.flexslider' . $min . '.js', array( 'jquery' ), $ver, $footer );
+		wp_enqueue_script( 'jquery-bxslider', $uri . '/js/jquery.bxslider' . $min . '.js', array( 'jquery' ), $ver, $footer );
+	}
+
+	wp_enqueue_style( 'oneline-lite-style', get_stylesheet_uri(), array(), is_child_theme() ? wp_get_theme()->get( 'Version' ) : $ver );
+	wp_add_inline_style( 'oneline-lite-style', oneline_lite_header() . oneline_lite_options_css() );
+
+	if ( oneline_lite_parallax_enabled() ) {
+		wp_enqueue_script( 'skrollr', $uri . '/js/skrollr' . $min . '.js', array( 'jquery' ), $ver, $footer );
+	}
+	wp_enqueue_script( 'oneline-lite-custom', $uri . '/js/custom.js', array( 'jquery' ), $ver, $footer );
+	wp_localize_script(
+		'oneline-lite-custom',
+		'onelineLite',
+		array(
+			'expandMenu' => __( 'Toggle submenu', 'oneline-lite' ),
+			'previous'   => __( 'Previous', 'oneline-lite' ),
+			'next'       => __( 'Next', 'oneline-lite' ),
+		)
+	);
+
+	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+		wp_enqueue_script( 'comment-reply' );
+	}
+}
 add_action( 'wp_enqueue_scripts', 'oneline_lite_scripts' );
 
 /**
- * Fix skip link focus in IE11.
- *
- * This does not enqueue the script because it is tiny and because it is only for IE11,
- * thus it does not warrant having an entire dedicated blocking script being loaded.
- *
- * @link https://git.io/vWdr2
+ * Output the footer social links.
  */
-function oneline_lite_skip_link_focus_fix() {
-    // The following is minified via `terser --compress --mangle -- js/skip-link-focus-fix.js`.
-    ?>
-    <script>
-    /(trident|msie)/i.test(navigator.userAgent)&&document.getElementById&&window.addEventListener&&window.addEventListener("hashchange",function(){var t,e=location.hash.substring(1);/^[A-z0-9_-]+$/.test(e)&&(t=document.getElementById(e))&&(/^(?:a|select|input|button|textarea)$/i.test(t.tagName)||(t.tabIndex=-1),t.focus())},!1);
-    </script>
-    <?php
-}
-add_action( 'wp_print_footer_scripts', 'oneline_lite_skip_link_focus_fix' );
-
-/**
-  * dynamic social link
-  *
-  */
-function oneline_lite_social_links(){
-?>
-    <ul>
-<?php if($f_link = esc_url(get_theme_mod('social_link_facebook'))) : ?><li><a target='_blank' href="<?php echo $f_link; ?>" ><i class='fa fa-facebook'></i></a></li><?php endif; ?>
-<?php if($f_link = esc_url(get_theme_mod('social_link_youtube'))) : ?><li><a target='_blank' href="<?php echo $f_link; ?>" ><i class='fa fa-youtube'></i></a></li><?php endif; ?>
-<?php if($f_link = esc_url(get_theme_mod('social_link_instagram'))) : ?><li><a target='_blank' href="<?php echo $f_link; ?>" ><i class='fa fa-instagram'></i></a></li><?php endif; ?>
-<?php if($f_link = esc_url(get_theme_mod('social_link_skype'))) : ?><li><a target='_blank' href="<?php echo $f_link; ?>" ><i class='fa fa-skype'></i></a></li><?php endif; ?>
-<?php if($g_link = esc_url(get_theme_mod('social_link_linkedin'))) : ?><li><a target='_blank' href="<?php echo $g_link; ?>" ><i class='fa fa-linkedin'></i></a></li><?php endif; ?>
-<?php if($l_link = esc_url(get_theme_mod('social_link_pintrest'))) : ?><li><a target='_blank' href="<?php echo $l_link; ?>" ><i class='fa fa-pinterest'></i></a></li><?php endif; ?>
-<?php if($p_link = esc_url(get_theme_mod('social_link_twitter'))) : ?><li><a target='_blank' href="<?php echo $p_link; ?>" ><i class='fa fa-twitter'></i></a></li><?php endif; ?>
-    </ul>
-
-<?php } 
-add_action( 'admin_enqueue_scripts', 'oneline_lite_admin_script' );
-function oneline_lite_admin_script(){
-wp_enqueue_script( 'oneline_lite-admin-settings', get_template_directory_uri()  . '/js/oneclick-demo-import.js', array( 'jquery', 'wp-util', 'updates' ), '',true);
-
-      $localize = array(
-        'ajaxUrl'             => admin_url( 'admin-ajax.php' ),
-        'btnActivating'       => __( 'Activating Importer Plugin ', 'oneline-lite' ) . '&hellip;',
-        'onelineliteSitesLink'      => admin_url( 'themes.php?page=pt-one-click-demo-import' ),
-        'onelineliteSitesLinkTitle' => __( 'See Library', 'oneline-lite' ),
-      );
-      wp_localize_script( 'oneline_lite-admin-settings', 'oneline', apply_filters( 'oneline_theme_js_localize', $localize ) );
+function oneline_lite_social_links() {
+	$networks = array(
+		'social_link_facebook'  => array( __( 'Facebook', 'oneline-lite' ), 'fa-facebook' ),
+		'social_link_youtube'   => array( __( 'YouTube', 'oneline-lite' ), 'fa-youtube' ),
+		'social_link_instagram' => array( __( 'Instagram', 'oneline-lite' ), 'fa-instagram' ),
+		'social_link_skype'     => array( __( 'Skype', 'oneline-lite' ), 'fa-skype' ),
+		'social_link_linkedin'  => array( __( 'LinkedIn', 'oneline-lite' ), 'fa-linkedin' ),
+		'social_link_pintrest'  => array( __( 'Pinterest', 'oneline-lite' ), 'fa-pinterest' ),
+		'social_link_twitter'   => array( __( 'X (Twitter)', 'oneline-lite' ), 'fa-twitter' ),
+	);
+	$items = '';
+	foreach ( $networks as $mod => $network ) {
+		$url = get_theme_mod( $mod );
+		if ( $url ) {
+			$items .= sprintf(
+				'<li><a target="_blank" rel="noopener noreferrer" href="%1$s" aria-label="%2$s"><i class="fa %3$s" aria-hidden="true"></i></a></li>',
+				esc_url( $url, array( 'http', 'https', 'skype' ) ),
+				esc_attr( $network[0] ),
+				esc_attr( $network[1] )
+			);
+		}
+	}
+	if ( $items ) {
+		echo '<ul>' . $items . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+	}
 }
 
 if ( ! function_exists( 'wp_body_open' ) ) {
-
-  /**
-   * Shim for wp_body_open, ensuring backward compatibility with versions of WordPress older than 5.2.
-   */
-  function wp_body_open() {
-    do_action( 'wp_body_open' );
-  }
+	/**
+	 * Shim for wp_body_open, for WordPress versions older than 5.2.
+	 */
+	function wp_body_open() {
+		do_action( 'wp_body_open' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+	}
 }
 
+/**
+ * Place the logo and site title in the middle of the menu for the split header.
+ */
 function oneline_lite_split_menu_script() {
-    if ( get_theme_mod( 'header_layout' ) !== 'split' ) {
-        return;
-    }
+	if ( 'split' !== get_theme_mod( 'header_layout' ) ) {
+		return;
+	}
 
-    ob_start();
-    if ( get_theme_mod( 'title_disable' ) !== '' ) {
-        $logo_html = '<li class=\'logo-cent\'><h1><a href=\'' . esc_url( home_url( '/' ) ) . '\'>' . esc_html( get_bloginfo( 'name' ) ) . '</a></h1><p>' . esc_html( get_bloginfo( 'description' ) ) . '</p></li>';
-    } else {
-        oneline_lite_the_custom_logo();
-        $logo_output = ob_get_clean();
-        ob_start();
-        $logo_html = '<li class=\'logo-cent\'>' . $logo_output . '</li>';
-    }
-    ob_end_clean();
-    ?>
-    <script>
-    jQuery(document).ready(function() {
-        var position = jQuery("ul.menu > li").length;
-        var middle = Math.round(position/2);
-        var i = 0;
-        jQuery('ul.menu > li').each(function() {
-            if(i == middle) {
-                jQuery(this).before("<?php echo addslashes( $logo_html ); ?>");
-            }
-            i++;
-        });
-    });
-    </script>
-    <?php
+	$logo_html = has_custom_logo() ? get_custom_logo() : '';
+	if ( get_theme_mod( 'title_disable', 'enable' ) ) {
+		$logo_html .= '<span class="site-title"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html( get_bloginfo( 'name' ) ) . '</a></span><p>' . esc_html( get_bloginfo( 'description' ) ) . '</p>';
+	}
+	if ( ! $logo_html ) {
+		return;
+	}
+	$script = sprintf(
+		'jQuery(function($){var $items=$("#menu > li");if($items.length){$items.eq(Math.min(Math.round($items.length/2),$items.length-1)).before(%s);}});',
+		wp_json_encode( '<li class="logo-cent">' . $logo_html . '</li>', JSON_HEX_TAG | JSON_HEX_AMP )
+	);
+	wp_add_inline_script( 'oneline-lite-custom', $script, 'before' );
 }
-add_action( 'wp_footer', 'oneline_lite_split_menu_script' );
-?>
+add_action( 'wp_enqueue_scripts', 'oneline_lite_split_menu_script', 20 );
+
+// The page banner already prints the shop title as the main heading.
+add_filter( 'woocommerce_show_page_title', '__return_false' );

@@ -1,7 +1,61 @@
-h1, h2, h3, h4, h5, h6 {
-font-family:"Montserrat-Regular",sans-serif;
-letter-spacing:2px;
+/* Block and classic editor styles. Selectors are scoped to the canvas by WordPress. */
+@font-face {
+    font-family: 'Roboto-Regular';
+    src: url('../font/Roboto-Regular.woff2') format('woff2'), url('../font/Roboto-Regular.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+    font-style: normal;
 }
+@font-face {
+    font-family: 'Roboto-Light';
+    src: url('../font/Roboto-Light.woff2') format('woff2'), url('../font/Roboto-Light.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Montserrat-Bold';
+    src: url('../font/Montserrat-Bold.woff2') format('woff2'), url('../font/Montserrat-Bold.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Montserrat-Regular';
+    src: url('../font/Montserrat-Regular.woff2') format('woff2'), url('../font/Montserrat-Regular.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+    font-style: normal;
+}
+body {
+    font-family: var(--oneline-body-font,'Roboto-Light',sans-serif);
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: 1.2px;
+    color: #1f1f1f;
+}
+p { font-size: 1.02em; }
+a { color: var(--oneline-accent,#D4B068); text-decoration: none; }
+strong { font-family: 'Montserrat-Regular',sans-serif; }
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--oneline-heading-font,'Montserrat-Regular',sans-serif);
+    letter-spacing: 2px;
+}
+h1 { font-size: 44px; }
+h2 { font-size: 40px; }
+h3 { font-size: 30px; }
+h4 { font-size: 26px; }
+h5 { font-size: 20px; }
+h6 { font-size: 14px; }
+blockquote, .wp-block-quote {
+    padding: 10px 15px 10px 30px;
+    background-color: #F7F7F7;
+    border-left: 0.3rem solid var(--oneline-accent,#D4B068);
+}
+.wp-block-button.is-style-squared .wp-block-button__link { border-radius: 0; }
+.is-style-oneline-underline { padding-bottom: 10px; border-bottom: 2px solid var(--oneline-accent,#D4B068); }
+.is-style-oneline-card { padding: 25px; background: #fff; box-shadow: 0 0 4px rgba(0, 0, 0, 0.18); }
+.is-style-oneline-frame img { padding: 6px; background: #fff; border: 1px solid #ddd; }
 
 .wp-caption, .gallery-caption {
     background: #fff;

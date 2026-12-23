@@ -10,16 +10,13 @@ $wp_customize->get_section('title_tagline')->title = esc_html__('General Setting
    $wp_customize->add_setting('title_disable', array(
         'default'           => 'enable',
         'capability'        => 'edit_theme_options',
-        'sanitize_callback' => 'sanitize_text_field',
+        'sanitize_callback' => 'oneline_lite_sanitize_checkbox',
     ));
     $wp_customize->add_control('title_disable', array(
         'label'    => __('Display Site Title & Tagline', 'oneline-lite'),
         'section'  => 'title_tagline',
         'settings' => 'title_disable',
          'type'       => 'checkbox',
-        'choices'    => array(
-            'enable' => 'Display Site Title & Tagline',
-        ),
     )); 
 
 
@@ -96,7 +93,7 @@ $wp_customize->get_section('title_tagline')->title = esc_html__('General Setting
         'sanitize_callback' => 'esc_url_raw'
         ));
         $wp_customize->add_control('social_link_pintrest', array(
-        'label'    => __('Pintrest URL', 'oneline-lite'),
+        'label'    => __('Pinterest URL', 'oneline-lite'),
         'section'  => 'social_option',
         'settings' => 'social_link_pintrest',
          'type'       => 'text',
@@ -105,10 +102,9 @@ $wp_customize->get_section('title_tagline')->title = esc_html__('General Setting
         'default'           => '',
         'capability'        => 'edit_theme_options',
         'sanitize_callback' => 'esc_url_raw',
-        'transport'         => 'postMessage'
         ));
         $wp_customize->add_control('social_link_twitter', array(
-        'label'    => __('Twitter URL', 'oneline-lite'),
+        'label'    => __('X (Twitter) URL', 'oneline-lite'),
         'section'  => 'social_option',
         'settings' => 'social_link_twitter',
          'type'       => 'text',
@@ -117,7 +113,7 @@ $wp_customize->get_section('title_tagline')->title = esc_html__('General Setting
 $wp_customize->add_setting( 'oneline_lite_loader_enable', array(
     'default'           => '1',
     'capability'        => 'edit_theme_options',
-    'sanitize_callback' => 'sanitize_text_field',
+    'sanitize_callback' => 'oneline_lite_sanitize_checkbox',
 ) );
 $wp_customize->add_control( 'oneline_lite_loader_enable', array(
     'label'   => __( 'Enable Site Loader', 'oneline-lite' ),
@@ -126,12 +122,12 @@ $wp_customize->add_control( 'oneline_lite_loader_enable', array(
 ) );
 
 // custom
-$wp_customize->remove_section( 'header_image', array(
-  'title'          => __( 'Header Background Image', 'oneline-lite' ),
-  'theme_supports' => 'custom-header',
-  'priority'       => 40,
-  'panel' =>'theme_optn',
-) );        
+if ( $wp_customize->get_section( 'header_image' ) ) {
+    $wp_customize->get_section( 'header_image' )->title       = esc_html__( 'Page Banner Image', 'oneline-lite' );
+    $wp_customize->get_section( 'header_image' )->description = esc_html__( 'Background of the banner on inner pages. A featured image replaces it.', 'oneline-lite' );
+    $wp_customize->get_section( 'header_image' )->panel       = 'theme_optn';
+    $wp_customize->get_section( 'header_image' )->priority    = 70;
+}
 $wp_customize->get_section('colors')->title = esc_html__('Body Background Color', 'oneline-lite');
 $wp_customize->get_section('colors')->priority = 60;
 $wp_customize->get_section('colors')->panel = 'theme_optn';
@@ -161,15 +157,14 @@ class oneline_lite_Custom_Content extends WP_Customize_Control {
      */
     public function render_content() {
         if ( isset( $this->label ) ) {
-            echo '<span class="customize-control-title">' . $this->label . '</span>';
+            echo '<span class="customize-control-title">' . esc_html( $this->label ) . '</span>';
         }
         if ( isset( $this->content ) ) {
-            echo $this->content;
+            echo wp_kses_post( $this->content );
         }
         if ( isset( $this->description ) ) {
-            echo '<span class="description customize-control-description">' . $this->description . '</span>';
+            echo '<span class="description customize-control-description">' . wp_kses_post( $this->description ) . '</span>';
         }
     }
 }
 endif;
-?>

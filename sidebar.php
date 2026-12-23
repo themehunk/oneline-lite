@@ -1,22 +1,22 @@
 <?php
 /**
-* The template for displaying the sidebar
-*
-*/
+ * The template for displaying the sidebar.
+ *
+ * @package Oneline Lite
+ */
+
+if ( ! is_active_sidebar( 'primary-sidebar' ) && ! is_active_sidebar( 'secondary-sidebar' ) ) {
+	return;
+}
 ?>
 <aside class="sidebar">
-  <div class="widget">
-    <?php
-    if ( is_active_sidebar( 'primary-sidebar' ) ){
-    dynamic_sidebar( 'primary-sidebar' );
-  }
-    ?>
-  </div>
-  <div class="widget">
-    <?php
-    if ( is_active_sidebar( 'secondary-sidebar' ) ){
-    dynamic_sidebar( 'secondary-sidebar' );
-  }
-    ?>
-  </div>  
+	<?php foreach ( array( 'primary-sidebar', 'secondary-sidebar' ) as $oneline_lite_sidebar ) : ?>
+		<div class="widget">
+			<?php
+			if ( is_active_sidebar( $oneline_lite_sidebar ) ) {
+				dynamic_sidebar( $oneline_lite_sidebar );
+			}
+			?>
+		</div>
+	<?php endforeach; ?>
 </aside>

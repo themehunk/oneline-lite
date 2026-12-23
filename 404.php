@@ -1,43 +1,37 @@
 <?php
 /**
-* The template for displaying 404 pages (Not Found)
-*
-* @package ThemeHunk
-* @subpackage Oneline Lite
-* @since Oneline Lite 1.0
-*/
+ * The template for displaying 404 pages (not found).
+ *
+ * @package ThemeHunk
+ * @subpackage Oneline Lite
+ * @since Oneline Lite 1.0
+ */
 get_header();
-$layout = oneline_lite_get_layout(); ?>
-<div class="page-title page_404 <?php echo svg_active();?>">
-<div class="demo-image">
-	<div class="overlay-demo"></div>
-	<div class="full-fs-caption">
-		<div class="caption-container">
-			<div class="archive-title">
-				<h2 class="title overtext"><?php _e( '404 Not Found !', 'oneline-lite' ); ?></h2>
-			</div>
-		</div>
-	</div>
-</div>
-<?php echo oneline_lite_page_svg_bottom_enable(); ?>
-<?php echo oneline_lite_page_svg_top_enable(); ?>
-</div>
-<div id="page" class="clearfix <?php echo $layout; ?> <?php echo svg_active();?>">
+
+oneline_lite_page_banner(
+	array(
+		'title'      => __( '404 Not Found !', 'oneline-lite' ),
+		'wrap'       => 'archive-title',
+		'page_class' => 'page_404',
+		'parallax'   => false,
+	)
+);
+?>
+<div id="page" class="<?php oneline_lite_page_class(); ?>">
 <div class="content-wrapper">
-<!-- Content Start -->
-<div class="content">
+<div class="content" id="content" role="main" tabindex="-1">
 <div class="page-content blog-content">
-	<p>
-	<?php _e( 'It looks like nothing was found at this location. Maybe try a search?', 'oneline-lite' ); ?>
-	</p>
+	<p><?php esc_html_e( 'It looks like nothing was found at this location. Maybe try a search?', 'oneline-lite' ); ?></p>
 	<?php get_search_form(); ?>
 </div>
 </div>
 </div>
-<?php if ( $layout != 'no-sidebar' ) { ?>
+<?php if ( 'no-sidebar' !== oneline_lite_get_layout() ) { ?>
 <div class="sidebar-wrapper">
 <?php get_sidebar(); ?>
 </div>
 <?php } ?>
-</div><!-- Content End -->
-<?php get_footer(); ?>
+</div><!-- #page -->
+<div class="clear"></div>
+<?php
+get_footer();

@@ -1,50 +1,45 @@
 <?php
 /**
-* The template for displaying Search Results pages
-*
-* @package ThemeHunk
-* @subpackage Oneline Lite
-* @since Oneline Lite 1.0
-*/
+ * The template for displaying search results.
+ *
+ * @package ThemeHunk
+ * @subpackage Oneline Lite
+ * @since Oneline Lite 1.0
+ */
 get_header();
-$layout = oneline_lite_get_layout();?>
-<div class="page-title <?php echo svg_active();?>">
-<div class="demo-image">
-	<div class="overlay-demo"></div>
-	<div class="full-fs-caption">
-		<div class="caption-container">
-			<div class="archive-title">
-				<h1><?php printf( __( 'Search Results for : %s', 'oneline-lite' ), get_search_query() ); ?></h1>
-			</div>
-		</div>
-	</div>
-</div>
-<?php echo oneline_lite_page_svg_bottom_enable(); ?>
-<?php echo oneline_lite_page_svg_top_enable(); ?>
-</div>
-<div id="page" class="clearfix <?php echo $layout; ?> <?php echo svg_active();?>">
+
+oneline_lite_page_banner(
+	array(
+		/* translators: %s: search query. */
+		'title'    => sprintf( __( 'Search Results for : %s', 'oneline-lite' ), get_search_query() ),
+		'class'    => '',
+		'wrap'     => 'archive-title',
+		'parallax' => false,
+	)
+);
+?>
+<div id="page" class="<?php oneline_lite_page_class(); ?>">
 <div class="content-wrapper">
-<!-- Content Start -->
-<div class="content">
+<div class="content" id="content" role="main" tabindex="-1">
 <div class="page-content blog-content">
 	<div id="main">
-		<?php if (have_posts()) : ?>
+	<?php if ( have_posts() ) : ?>
 		<ul class="load_post standard-layout">
-			<?php get_template_part('loop', 'blog'); ?>
+			<?php get_template_part( 'loop', 'blog' ); ?>
 		</ul>
-		<?php
-		else :
-		get_template_part( 'content', 'none' );
-		endif;
-		?>
+	<?php else : ?>
+		<?php get_template_part( 'content', 'none' ); ?>
+	<?php endif; ?>
 	</div>
 </div>
 </div>
 </div>
-<?php if ( $layout != 'no-sidebar' ){ ?>
+<?php if ( 'no-sidebar' !== oneline_lite_get_layout() ) { ?>
 <div class="sidebar-wrapper">
 <?php get_sidebar(); ?>
 </div>
 <?php } ?>
-</div><!-- Content End -->
-<?php get_footer(); ?>
+</div><!-- #page -->
+<div class="clear"></div>
+<?php
+get_footer();

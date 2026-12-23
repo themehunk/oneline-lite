@@ -144,7 +144,7 @@ class Oneline_Lite_Breadcrumb {
 				$breadcrumb .= sprintf( '<h2 class="trail-browse">%s</h2>', $this->labels['browse'] );
 
 			// Open the unordered list.
-			$breadcrumb .= '<ul class="trail-items" itemscope itemtype="http://schema.org/BreadcrumbList">';
+			$breadcrumb .= '<ul class="trail-items" itemscope itemtype="https://schema.org/BreadcrumbList">';
 
 			// Add the number of items and item list order schema.
 			$breadcrumb .= sprintf( '<meta name="numberOfItems" content="%d" />', absint( $item_count ) );
@@ -160,7 +160,7 @@ class Oneline_Lite_Breadcrumb {
 				preg_match( '/(<a.*?>)(.*?)(<\/a>)/i', $item, $matches );
 
 				// Wrap the item text with appropriate itemprop.
-				$item = !empty( $matches ) ? sprintf( '%s<span itemprop="name">%s</span>%s', $matches[1], $matches[2], $matches[3] ) : sprintf( '<span itemprop="name">%s</span>', $item );
+				$item = !empty( $matches ) ? sprintf( '%s<span itemprop="name">%s</span>%s', str_replace( '<a ', '<a itemprop="item" ', $matches[1] ), $matches[2], $matches[3] ) : sprintf( '<span itemprop="name">%s</span>', $item );
 
 				// Add list item classes.
 				$item_class = 'trail-item';
@@ -172,7 +172,7 @@ class Oneline_Lite_Breadcrumb {
 					$item_class .= ' trail-end';
 
 				// Create list item attributes.
-				$attributes = 'itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem" class="' . $item_class . '"';
+				$attributes = 'itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="' . $item_class . '"';
 
 				// Build the meta position HTML.
 				$meta = sprintf( '<meta itemprop="position" content="%s" />', absint( $item_position ) );

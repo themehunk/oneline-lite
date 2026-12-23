@@ -1,447 +1,59 @@
-#, fuzzy
+# Copyright (C) 2026 ThemeHunk
+# This file is distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"Project-Id-Version: Oneline Lite\n"
-"POT-Creation-Date: 2017-05-15 18:05+0530\n"
-"PO-Revision-Date: 2017-05-15 18:04+0530\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.8.7\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-WPHeader: style.css\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.js\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-23T09:13:32+00:00\n"
+"Project-Id-Version: Oneline Lite 6.8.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/oneline-lite\n"
+"X-Domain: oneline-lite\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
-#: 404.php:22
+#. Theme Name of the theme
+#: style.css:2
+#: inc/blocks.php:19
+#: inc/th-option/free-pro.php:7
+#: inc/th-option/th-option.php:18
+msgid "Oneline Lite"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css:4
+msgid "https://www.themehunk.com/product/oneline-lite-theme/"
+msgstr ""
+
+#. Description of the theme
+#: style.css:6
+msgid "oneline Lite is the perfect theme for your business. Oneline lite is a versatile one page theme for creating beautiful websites.  Oneline is perfect for blog, business, portfolio, education, startup, agencies, eCommerce shop (WooCommerce), magazine, coaching, non-profit, events and most types of websites. This theme comes with powerful features which will help you in designing a wonderful website for any type of niche (Business, Landing page, E-commerce, Local business, Personal website). It is the most advanced free WordPress theme available on the web with live customizer. This theme comes with fully responsive slider with clean and elegant design. Theme supports drag & drop widget for section content, Woocommerce section to feature your product at home page and use your site as an online store. Contact section with lead generation functionality. These all section is supported by our plugin ThemeHunk customizer. Theme has latest SVG design with will make your site attractive."
+msgstr ""
+
+#. Author of the theme
+#: style.css:3
+#: inc/th-option/th-option.php:56
+msgid "ThemeHunk"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css:5
+msgid "https://www.themehunk.com"
+msgstr ""
+
+#: 404.php:13
 msgid "404 Not Found !"
 msgstr ""
 
-#: 404.php:43
+#: 404.php:24
 msgid "It looks like nothing was found at this location. Maybe try a search?"
 msgstr ""
 
-#: class-tgm-plugin-activation.php:327
-msgid "Install Required Plugins"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:328 inc/plugin-install.php:41
-#: inc/plugin-install.php:42
-msgid "Install Plugins"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:330 inc/plugin-install.php:43
-#, php-format
-msgid "Installing Plugin: %s"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:332
-#, php-format
-msgid "Updating Plugin: %s"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:333 inc/plugin-install.php:44
-msgid "Something went wrong with the plugin API."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:336 inc/plugin-install.php:45
-#, php-format
-msgid "This theme requires the following plugin: %1$s."
-msgid_plural "This theme requires the following plugins: %1$s."
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:342 inc/plugin-install.php:46
-#, php-format
-msgid "This theme recommends the following plugin: %1$s."
-msgid_plural "This theme recommends the following plugins: %1$s."
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:348 inc/plugin-install.php:51
-#, php-format
-msgid ""
-"The following plugin needs to be updated to its latest version to ensure "
-"maximum compatibility with this theme: %1$s."
-msgid_plural ""
-"The following plugins need to be updated to their latest version to ensure "
-"maximum compatibility with this theme: %1$s."
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:354
-#, php-format
-msgid "There is an update available for: %1$s."
-msgid_plural "There are updates available for the following plugins: %1$s."
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:360 inc/plugin-install.php:48
-#, php-format
-msgid "The following required plugin is currently inactive: %1$s."
-msgid_plural "The following required plugins are currently inactive: %1$s."
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:366 inc/plugin-install.php:49
-#, php-format
-msgid "The following recommended plugin is currently inactive: %1$s."
-msgid_plural "The following recommended plugins are currently inactive: %1$s."
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:371 inc/plugin-install.php:53
-msgid "Begin installing plugin"
-msgid_plural "Begin installing plugins"
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:376
-msgid "Begin updating plugin"
-msgid_plural "Begin updating plugins"
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:381 inc/plugin-install.php:54
-msgid "Begin activating plugin"
-msgid_plural "Begin activating plugins"
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:385 inc/plugin-install.php:55
-msgid "Return to Required Plugins Installer"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:386 class-tgm-plugin-activation.php:827
-#: class-tgm-plugin-activation.php:2533 class-tgm-plugin-activation.php:3580
-msgid "Return to the Dashboard"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:387 class-tgm-plugin-activation.php:3159
-#: inc/plugin-install.php:56
-msgid "Plugin activated successfully."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:388 class-tgm-plugin-activation.php:2952
-msgid "The following plugin was activated successfully:"
-msgid_plural "The following plugins were activated successfully:"
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:390
-#, php-format
-msgid "No action taken. Plugin %1$s was already active."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:392
-#, php-format
-msgid ""
-"Plugin not activated. A higher version of %s is needed for this theme. "
-"Please update the plugin."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:394
-#, php-format
-msgid "All plugins installed and activated successfully. %1$s"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:395
-msgid "Dismiss this notice"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:396
-msgid ""
-"There are one or more required or recommended plugins to install, update or "
-"activate."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:397
-msgid "Please contact the administrator of this site for help."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:522
-msgid "This plugin needs to be updated to be compatible with your theme."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:523
-msgid "Update Required"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:934
-msgid ""
-"The remote plugin package does not contain a folder with the desired slug "
-"and renaming did not work."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:934 class-tgm-plugin-activation.php:937
-msgid ""
-"Please contact the plugin provider and ask them to package their plugin "
-"according to the WordPress guidelines."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:937
-msgid ""
-"The remote plugin package consists of more than one file, but the files are "
-"not packaged in a folder."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:1121 class-tgm-plugin-activation.php:2948
-msgctxt "plugin A *and* plugin B"
-msgid "and"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:1982
-#, php-format
-msgid "TGMPA v%s"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2273
-msgid "Required"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2276
-msgid "Recommended"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2292
-msgid "WordPress Repository"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2295
-msgid "External Source"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2298
-msgid "Pre-Packaged"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2315
-msgid "Not Installed"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2319
-msgid "Installed But Not Activated"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2321
-msgid "Active"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2327
-msgid "Required Update not Available"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2330
-msgid "Requires Update"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2333
-msgid "Update recommended"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2342
-#, php-format
-msgctxt "Install/Update Status"
-msgid "%1$s, %2$s"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2388
-#, php-format
-msgctxt "plugins"
-msgid "All <span class=\"count\">(%s)</span>"
-msgid_plural "All <span class=\"count\">(%s)</span>"
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:2392
-#, php-format
-msgid "To Install <span class=\"count\">(%s)</span>"
-msgid_plural "To Install <span class=\"count\">(%s)</span>"
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:2396
-#, php-format
-msgid "Update Available <span class=\"count\">(%s)</span>"
-msgid_plural "Update Available <span class=\"count\">(%s)</span>"
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:2400
-#, php-format
-msgid "To Activate <span class=\"count\">(%s)</span>"
-msgid_plural "To Activate <span class=\"count\">(%s)</span>"
-msgstr[0] ""
-msgstr[1] ""
-
-#: class-tgm-plugin-activation.php:2482
-msgctxt "as in: \"version nr unknown\""
-msgid "unknown"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2490
-msgid "Installed version:"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2498
-msgid "Minimum required version:"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2510
-msgid "Available version:"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2533
-msgid "No plugins to install, update or activate."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2547
-msgid "Plugin"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2548
-msgid "Source"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2549
-msgid "Type"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2553
-msgid "Version"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2554
-msgid "Status"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2603
-#, php-format
-msgid "Install %2$s"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2608
-#, php-format
-msgid "Update %2$s"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2614
-#, php-format
-msgid "Activate %2$s"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2684
-msgid "Upgrade message from the plugin author:"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2717
-msgid "Install"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2723
-msgid "Update"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2726
-msgid "Activate"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2757
-msgid "No plugins were selected to be installed. No action taken."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2759
-msgid "No plugins were selected to be updated. No action taken."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2800
-msgid "No plugins are available to be installed at this time."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2802
-msgid "No plugins are available to be updated at this time."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2908
-msgid "No plugins were selected to be activated. No action taken."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:2934
-msgid "No plugins are available to be activated at this time."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3158
-msgid "Plugin activation failed."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3498
-#, php-format
-msgid "Updating Plugin %1$s (%2$d/%3$d)"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3501
-#, php-format
-msgid "An error occurred while installing %1$s: <strong>%2$s</strong>."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3503
-#, php-format
-msgid "The installation of %1$s failed."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3507
-msgid ""
-"The installation and activation process is starting. This process may take a "
-"while on some hosts, so please be patient."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3509
-#, php-format
-msgid "%1$s installed and activated successfully."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3509 class-tgm-plugin-activation.php:3517
-msgid "Show Details"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3509 class-tgm-plugin-activation.php:3517
-msgid "Hide Details"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3510
-msgid "All installations and activations have been completed."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3512
-#, php-format
-msgid "Installing and Activating Plugin %1$s (%2$d/%3$d)"
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3515
-msgid ""
-"The installation process is starting. This process may take a while on some "
-"hosts, so please be patient."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3517
-#, php-format
-msgid "%1$s installed successfully."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3518
-msgid "All installations have been completed."
-msgstr ""
-
-#: class-tgm-plugin-activation.php:3520
-#, php-format
-msgid "Installing Plugin %1$s (%2$d/%3$d)"
+#. Template Name of the theme
+#: blank-page.php:3
+msgid "Blank Template"
 msgstr ""
 
 #: comments.php:12
@@ -457,7 +69,9 @@ msgid "No Comments&hellip;"
 msgstr ""
 
 #: comments.php:25
-msgid "One Comments..."
+#: content.php:34
+#: loop.php:29
+msgid "One Comment"
 msgstr ""
 
 #: comments.php:25
@@ -466,6 +80,10 @@ msgstr ""
 
 #: comments.php:43
 msgid "Comments are closed."
+msgstr ""
+
+#: comments.php:50
+msgid "Comment"
 msgstr ""
 
 #: comments.php:56
@@ -486,27 +104,23 @@ msgstr ""
 
 #: content-none.php:14
 #, php-format
-msgid ""
-"Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
 msgstr ""
 
 #: content-none.php:16
-msgid ""
-"Sorry, but nothing matched your search terms. Please try again with some "
-"different keywords."
+msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
 msgstr ""
 
 #: content-none.php:19
-msgid ""
-"It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps "
-"searching can help."
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
 msgstr ""
 
 #: content.php:13
 msgid "Featured"
 msgstr ""
 
-#: content.php:25 page.php:49
+#: content.php:25
+#: page.php:29
 msgid "Pages:"
 msgstr ""
 
@@ -514,73 +128,394 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
-#: content.php:34 loop.php:29
+#: content.php:34
+#: loop.php:29
 msgid "No Comments"
 msgstr ""
 
-#: content.php:34 loop.php:29
-msgid "One Comment"
-msgstr ""
-
-#: content.php:34 inc/static-function.php:146 loop.php:29
+#: content.php:34
+#: inc/static-function.php:184
+#: loop.php:29
 msgid "% Comments"
 msgstr ""
 
-#: customizer/customizer.php:6
-msgid "General Settings"
+#: customizer/customizer.php:8
+msgid "General Setting"
 msgstr ""
 
-#: customizer/customizer.php:11
-msgid "Style Settings"
+#: customizer/customizer.php:16
+msgid "Display Site Title & Tagline"
 msgstr ""
 
-#: customizer/customizer.php:17
-msgid "Social Icon Section"
+#: customizer/customizer.php:27
+msgid "Footer Social Icon"
 msgstr ""
 
-#: customizer/customizer.php:22
-msgid "Social Icon Option"
-msgstr ""
-
-#: customizer/customizer.php:32
+#: customizer/customizer.php:37
 msgid "Facebook URL"
 msgstr ""
 
-#: customizer/customizer.php:44
-msgid "Google+ URL"
+#: customizer/customizer.php:49
+msgid "Youtube URL"
 msgstr ""
 
-#: customizer/customizer.php:55
+#: customizer/customizer.php:61
+msgid "Instagram URL"
+msgstr ""
+
+#: customizer/customizer.php:73
+msgid "Skype URL"
+msgstr ""
+
+#: customizer/customizer.php:85
 msgid "LinkedIn URL"
 msgstr ""
 
-#: customizer/customizer.php:66
-msgid "Pintrest URL"
+#: customizer/customizer.php:96
+msgid "Pinterest URL"
 msgstr ""
 
-#: customizer/customizer.php:78
-msgid "Twitter URL"
+#: customizer/customizer.php:107
+msgid "X (Twitter) URL"
+msgstr ""
+
+#: customizer/customizer.php:119
+msgid "Enable Site Loader"
+msgstr ""
+
+#: customizer/customizer.php:126
+msgid "Page Banner Image"
+msgstr ""
+
+#: customizer/customizer.php:127
+msgid "Background of the banner on inner pages. A featured image replaces it."
+msgstr ""
+
+#: customizer/customizer.php:131
+msgid "Body Background Color"
+msgstr ""
+
+#: customizer/customizer.php:136
+msgid "Body Background Image"
+msgstr ""
+
+#: customizer/options.php:21
+#: customizer/options.php:390
+msgid "Theme Color"
+msgstr ""
+
+#: customizer/options.php:26
+msgid "Dark"
+msgstr ""
+
+#: customizer/options.php:31
+msgid "Gray"
+msgstr ""
+
+#: customizer/options.php:36
+msgid "Light"
+msgstr ""
+
+#: customizer/options.php:41
+msgid "White"
+msgstr ""
+
+#: customizer/options.php:65
+msgid "Theme default"
+msgstr ""
+
+#: customizer/options.php:68
+msgid "System sans-serif"
+msgstr ""
+
+#: customizer/options.php:69
+msgid "Serif"
+msgstr ""
+
+#: customizer/options.php:85
+msgid "Container Width (px)"
+msgstr ""
+
+#: customizer/options.php:86
+msgid "Default: 1170"
+msgstr ""
+
+#: customizer/options.php:93
+msgid "Page Banner Height (px)"
+msgstr ""
+
+#: customizer/options.php:94
+msgid "Banner above inner pages. Default: 450"
+msgstr ""
+
+#: customizer/options.php:101
+msgid "Content Side Padding (px)"
+msgstr ""
+
+#: customizer/options.php:102
+msgid "Default: 20"
+msgstr ""
+
+#: customizer/options.php:109
+msgid "Body Font"
+msgstr ""
+
+#: customizer/options.php:115
+msgid "Heading Font"
+msgstr ""
+
+#: customizer/options.php:121
+msgid "Text Size (px)"
+msgstr ""
+
+#: customizer/options.php:122
+msgid "Default: 15"
+msgstr ""
+
+#: customizer/options.php:130
+msgid "Text Size on Mobile (px)"
+msgstr ""
+
+#: customizer/options.php:131
+msgid "Screens up to 767px. Default: same as desktop"
+msgstr ""
+
+#: customizer/options.php:138
+msgid "Content Link Color"
+msgstr ""
+
+#: customizer/options.php:144
+msgid "Button Corner Radius (px)"
+msgstr ""
+
+#: customizer/options.php:254
+msgid "Theme Option"
+msgstr ""
+
+#: customizer/options.php:263
+msgid "Layout & Typography"
+msgstr ""
+
+#: customizer/options.php:264
+msgid "Leave a field empty to use the theme default."
+msgstr ""
+
+#: customizer/options.php:313
+msgid "Global Setting"
+msgstr ""
+
+#: customizer/options.php:321
+msgid "Page Layout"
+msgstr ""
+
+#: customizer/options.php:325
+msgid "Right sidebar"
+msgstr ""
+
+#: customizer/options.php:326
+msgid "Left sidebar"
+msgstr ""
+
+#: customizer/options.php:327
+msgid "No sidebar"
+msgstr ""
+
+#: customizer/options.php:331
+msgid "Header Layout"
+msgstr ""
+
+#: customizer/options.php:335
+msgid "Default Menu"
+msgstr ""
+
+#: customizer/options.php:336
+msgid "Center Menu"
+msgstr ""
+
+#: customizer/options.php:337
+msgid "Split Menu"
+msgstr ""
+
+#: customizer/options.php:340
+msgid "Disable Fixed Header?"
+msgstr ""
+
+#: customizer/options.php:341
+msgid "Disable animation effect?"
+msgstr ""
+
+#: customizer/options.php:342
+msgid "Hide back to top button?"
+msgstr ""
+
+#: customizer/options.php:343
+msgid "Disable SVG effect?"
+msgstr ""
+
+#: customizer/options.php:344
+msgid "Disable Parallax effect?"
+msgstr ""
+
+#: customizer/options.php:346
+msgid "Copyright Text"
+msgstr ""
+
+#: customizer/pro-button/class-customize.php:74
+msgid "Unlock Pro Features"
 msgstr ""
 
 #: customizer/pro-button/class-customize.php:75
+msgid "Go Pro"
+msgstr ""
+
+#: customizer/pro-button/class-customize.php:86
 msgid "View Documentation"
 msgstr ""
 
-#: customizer/pro-button/class-customize.php:76
+#: customizer/pro-button/class-customize.php:87
 msgid "View Docs"
 msgstr ""
 
-#: footer.php:29
-msgid "https://themehunk.com/"
-msgstr ""
-
+#. translators: %s: theme author.
 #: footer.php:29
 #, php-format
-msgid " Powered by %s"
+msgid "Powered by %s"
 msgstr ""
 
-#: footer.php:36
+#: footer.php:41
 msgid "Scroll to Top"
+msgstr ""
+
+#: functions.php:55
+msgid "Small"
+msgstr ""
+
+#: functions.php:60
+msgid "Normal"
+msgstr ""
+
+#: functions.php:65
+msgid "Large"
+msgstr ""
+
+#: functions.php:70
+msgid "Huge"
+msgstr ""
+
+#: functions.php:94
+#: functions.php:145
+msgid "Themehunk Customizer (Highly Recommended)"
+msgstr ""
+
+#: functions.php:99
+msgid "TH Store One"
+msgstr ""
+
+#: functions.php:104
+msgid "Vayu blocks For Gutenberg"
+msgstr ""
+
+#: functions.php:109
+msgid "TH Advance Product Search"
+msgstr ""
+
+#: functions.php:114
+msgid "TH Add to Cart"
+msgstr ""
+
+#: functions.php:119
+msgid "TH Product Compare"
+msgstr ""
+
+#: functions.php:124
+msgid "Lead Form Builder"
+msgstr ""
+
+#: functions.php:130
+msgid "TH Variation Swatches"
+msgstr ""
+
+#: functions.php:135
+msgid "WP Popup Builder – Popup Forms & Newsletter"
+msgstr ""
+
+#: functions.php:157
+msgid "Megamenu plugin from Themehunk."
+msgstr ""
+
+#: functions.php:232
+msgid "Toggle submenu"
+msgstr ""
+
+#: functions.php:233
+msgid "Previous"
+msgstr ""
+
+#: functions.php:234
+msgid "Next"
+msgstr ""
+
+#: functions.php:249
+msgid "Facebook"
+msgstr ""
+
+#: functions.php:250
+msgid "YouTube"
+msgstr ""
+
+#: functions.php:251
+msgid "Instagram"
+msgstr ""
+
+#: functions.php:252
+msgid "Skype"
+msgstr ""
+
+#: functions.php:253
+msgid "LinkedIn"
+msgstr ""
+
+#: functions.php:254
+msgid "Pinterest"
+msgstr ""
+
+#: functions.php:255
+msgid "X (Twitter)"
+msgstr ""
+
+#: header.php:36
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:57
+msgid "Menu"
+msgstr ""
+
+#: header.php:58
+#: inc/static-function.php:28
+msgid "Main Menu"
+msgstr ""
+
+#. Template Name of the theme
+#: home-template.php:3
+msgid "Home Page Layout"
+msgstr ""
+
+#: inc/blocks.php:26
+msgid "Squared"
+msgstr ""
+
+#: inc/blocks.php:27
+msgid "Accent Underline"
+msgstr ""
+
+#: inc/blocks.php:28
+#: inc/blocks.php:29
+msgid "Card"
+msgstr ""
+
+#: inc/blocks.php:30
+msgid "Framed"
 msgstr ""
 
 #: inc/breadcrumb.php:219
@@ -604,21 +539,25 @@ msgstr ""
 msgid "Archives"
 msgstr ""
 
+#. Translators: %s is the search query. The HTML entities are opening and closing curly quotes.
 #: inc/breadcrumb.php:225
 #, php-format
 msgid "Search results for &#8220;%s&#8221;"
 msgstr ""
 
+#. Translators: %s is the page number.
 #: inc/breadcrumb.php:227
 #, php-format
 msgid "Page %s"
 msgstr ""
 
+#. Translators: Minute archive title. %s is the minute time format.
 #: inc/breadcrumb.php:229
 #, php-format
 msgid "Minute %s"
 msgstr ""
 
+#. Translators: Weekly archive title. %s is the week date format.
 #: inc/breadcrumb.php:231
 #, php-format
 msgid "Week %s"
@@ -639,18 +578,24 @@ msgctxt "hour archives time format"
 msgid "g a"
 msgstr ""
 
-#: inc/breadcrumb.php:733 inc/breadcrumb.php:762 inc/breadcrumb.php:789
-#: inc/breadcrumb.php:816 inc/breadcrumb.php:1156
+#: inc/breadcrumb.php:733
+#: inc/breadcrumb.php:762
+#: inc/breadcrumb.php:789
+#: inc/breadcrumb.php:816
+#: inc/breadcrumb.php:1156
 msgctxt "yearly archives date format"
 msgid "Y"
 msgstr ""
 
-#: inc/breadcrumb.php:734 inc/breadcrumb.php:790 inc/breadcrumb.php:1160
+#: inc/breadcrumb.php:734
+#: inc/breadcrumb.php:790
+#: inc/breadcrumb.php:1160
 msgctxt "monthly archives date format"
 msgid "F"
 msgstr ""
 
-#: inc/breadcrumb.php:735 inc/breadcrumb.php:1164
+#: inc/breadcrumb.php:735
+#: inc/breadcrumb.php:1164
 msgctxt "daily archives date format"
 msgid "j"
 msgstr ""
@@ -660,88 +605,551 @@ msgctxt "weekly archives date format"
 msgid "W"
 msgstr ""
 
-#: inc/plugin-install.php:17
-msgid "Themehunk Customizer"
-msgstr ""
-
-#: inc/plugin-install.php:21
-msgid "Lead Form Builder"
-msgstr ""
-
-#: inc/plugin-install.php:26 template/section_woo.php:19
-msgid "Woocommerce"
-msgstr ""
-
-#: inc/plugin-install.php:47
-#, php-format
-msgid ""
-"Sorry, but you do not have the correct permissions to install the %s plugin. "
-"Contact the administrator of this site for help on getting the plugin "
-"installed."
-msgid_plural ""
-"Sorry, but you do not have the correct permissions to install the %s "
-"plugins. Contact the administrator of this site for help on getting the "
-"plugins installed."
-msgstr[0] ""
-msgstr[1] ""
-
-#: inc/plugin-install.php:50
-#, php-format
-msgid ""
-"Sorry, but you do not have the correct permissions to activate the %s "
-"plugin. Contact the administrator of this site for help on getting the "
-"plugin activated."
-msgid_plural ""
-"Sorry, but you do not have the correct permissions to activate the %s "
-"plugins. Contact the administrator of this site for help on getting the "
-"plugins activated."
-msgstr[0] ""
-msgstr[1] ""
-
-#: inc/plugin-install.php:52
-#, php-format
-msgid ""
-"Sorry, but you do not have the correct permissions to update the %s plugin. "
-"Contact the administrator of this site for help on getting the plugin "
-"updated."
-msgid_plural ""
-"Sorry, but you do not have the correct permissions to update the %s plugins. "
-"Contact the administrator of this site for help on getting the plugins "
-"updated."
-msgstr[0] ""
-msgstr[1] ""
-
-#: inc/plugin-install.php:57
-#, php-format
-msgid "All plugins installed and activated successfully. %s"
-msgstr ""
-
-#: inc/static-function.php:29
+#: inc/static-function.php:27
 msgid "Front Menu"
 msgstr ""
 
-#: inc/static-function.php:30
-msgid "Main Menu"
-msgstr ""
-
-#: inc/static-function.php:70 inc/static-function.php:71
-msgid "%title"
-msgstr ""
-
-#: inc/static-function.php:91
+#: inc/static-function.php:95
 msgid "Read More"
 msgstr ""
 
-#: inc/static-function.php:107
+#: inc/static-function.php:127
 msgid "You may also like this"
 msgstr ""
 
-#: inc/static-function.php:146
+#: inc/static-function.php:154
+msgid "Share on Facebook"
+msgstr ""
+
+#: inc/static-function.php:155
+msgid "Share on X (Twitter)"
+msgstr ""
+
+#: inc/static-function.php:156
+msgid "Share on WhatsApp"
+msgstr ""
+
+#: inc/static-function.php:157
+msgid "Share on LinkedIn"
+msgstr ""
+
+#: inc/static-function.php:184
 msgid "No Comment"
 msgstr ""
 
-#: inc/static-function.php:146
+#: inc/static-function.php:184
 msgid "1 Comment"
+msgstr ""
+
+#: inc/static-function.php:437
+msgid "Categories"
+msgstr ""
+
+#: inc/static-function.php:442
+msgid "Active Filters"
+msgstr ""
+
+#: inc/static-function.php:443
+msgid "Average Rating"
+msgstr ""
+
+#: inc/static-function.php:447
+msgid "Filter by Color"
+msgstr ""
+
+#: inc/th-option/child-notify.php:55
+msgid "Child theme inherit the style and functionality of parent theme, you can easily update the parent theme without losing its Customization. That's why we highly recommend you to use Child theme to make your site update proof."
+msgstr ""
+
+#: inc/th-option/child-notify.php:56
+#: inc/th-option/get-child-theme.php:7
+msgid "Get Child Theme Now"
+msgstr ""
+
+#: inc/th-option/child-notify.php:57
+#: inc/th-option/plugin-notice.php:175
+msgid "Dismiss this notice"
+msgstr ""
+
+#: inc/th-option/free-pro.php:6
+msgid "Features"
+msgstr ""
+
+#: inc/th-option/free-pro.php:8
+msgid "Oneline  Pro"
+msgstr ""
+
+#: inc/th-option/free-pro.php:14
+#: inc/th-option/welcome.php:56
+msgid "Section On/Off"
+msgstr ""
+
+#: inc/th-option/free-pro.php:26
+msgid "All Section Styling"
+msgstr ""
+
+#: inc/th-option/free-pro.php:29
+msgid "(Basic)"
+msgstr ""
+
+#: inc/th-option/free-pro.php:30
+msgid "(Advanced)"
+msgstr ""
+
+#: inc/th-option/free-pro.php:37
+msgid "Custom Templates ( Page Builder templates)"
+msgstr ""
+
+#: inc/th-option/free-pro.php:52
+msgid "Woocommerce Compatibillity"
+msgstr ""
+
+#: inc/th-option/free-pro.php:65
+msgid "Unlimited color Option"
+msgstr ""
+
+#: inc/th-option/free-pro.php:76
+msgid "Hero Background Slider"
+msgstr ""
+
+#: inc/th-option/free-pro.php:79
+msgid "(Number of slides 3)"
+msgstr ""
+
+#: inc/th-option/free-pro.php:80
+msgid "(Number of slides 6)"
+msgstr ""
+
+#: inc/th-option/free-pro.php:87
+msgid "Button styling Hero Background slider"
+msgstr ""
+
+#: inc/th-option/free-pro.php:90
+msgid "(Six different Button styles)"
+msgstr ""
+
+#: inc/th-option/free-pro.php:91
+msgid "(Six different Button styles with fully customizable option)"
+msgstr ""
+
+#: inc/th-option/free-pro.php:98
+msgid "Header setting"
+msgstr ""
+
+#: inc/th-option/free-pro.php:109
+msgid "Header Transparent"
+msgstr ""
+
+#: inc/th-option/free-pro.php:123
+msgid "Custom Button ( Last menu item )"
+msgstr ""
+
+#: inc/th-option/free-pro.php:136
+msgid "SVG Design"
+msgstr ""
+
+#: inc/th-option/free-pro.php:149
+msgid "Parallax Effect"
+msgstr ""
+
+#: inc/th-option/free-pro.php:162
+msgid "Fully Responsive"
+msgstr ""
+
+#: inc/th-option/free-pro.php:176
+msgid "Background Color/Image "
+msgstr ""
+
+#: inc/th-option/free-pro.php:190
+msgid "Ribbon Section "
+msgstr ""
+
+#: inc/th-option/free-pro.php:195
+msgid "(Video background)"
+msgstr ""
+
+#: inc/th-option/free-pro.php:203
+msgid "Header Visibility "
+msgstr ""
+
+#: inc/th-option/free-pro.php:216
+msgid "Google reCAPTCHA "
+msgstr ""
+
+#: inc/th-option/free-pro.php:229
+msgid "Social Icons "
+msgstr ""
+
+#: inc/th-option/free-pro.php:252
+#: inc/th-option/sidebar.php:29
+msgid "Support"
+msgstr ""
+
+#: inc/th-option/free-pro.php:258
+msgid "(Priority)"
+msgstr ""
+
+#: inc/th-option/free-pro.php:272
+msgid "Section Ordering"
+msgstr ""
+
+#: inc/th-option/free-pro.php:283
+msgid "Typography"
+msgstr ""
+
+#: inc/th-option/free-pro.php:295
+msgid "Add New Section (Custom Section)"
+msgstr ""
+
+#: inc/th-option/free-pro.php:306
+msgid "Header layout option"
+msgstr ""
+
+#: inc/th-option/free-pro.php:317
+msgid "Header background color"
+msgstr ""
+
+#: inc/th-option/free-pro.php:329
+msgid "Portfolio Section"
+msgstr ""
+
+#: inc/th-option/free-pro.php:340
+msgid "About us Section"
+msgstr ""
+
+#: inc/th-option/free-pro.php:352
+msgid "Pricing Section"
+msgstr ""
+
+#: inc/th-option/free-pro.php:363
+msgid "Brand Section "
+msgstr ""
+
+#: inc/th-option/free-pro.php:374
+msgid "Map Section"
+msgstr ""
+
+#: inc/th-option/free-pro.php:387
+msgid "Pro Theme"
+msgstr ""
+
+#: inc/th-option/free-pro.php:390
+msgid "Access to all Pro features"
+msgstr ""
+
+#: inc/th-option/free-pro.php:391
+msgid "Get Oneline Lite Pro Now"
+msgstr ""
+
+#: inc/th-option/get-child-theme.php:5
+msgid "Child theme inherit the style and functionality of parent theme, you can easily update the parent theme without losing its Customization."
+msgstr ""
+
+#: inc/th-option/get-child-theme.php:6
+msgid "That's why we recommended to use child theme to make your site  update proof."
+msgstr ""
+
+#: inc/th-option/need-help.php:2
+msgid "Contact Support"
+msgstr ""
+
+#: inc/th-option/need-help.php:3
+msgid "If you need any help you can contact to our support team"
+msgstr ""
+
+#: inc/th-option/need-help.php:5
+msgid "Need help ?"
+msgstr ""
+
+#: inc/th-option/need-help.php:10
+msgid "Share"
+msgstr ""
+
+#: inc/th-option/need-help.php:11
+msgid "Love using this theme? Spread the word and let the world know you’ve crafted an awesome website for your store! Share your experience and showcase your stunning online presence to inspire others."
+msgstr ""
+
+#: inc/th-option/need-help.php:14
+msgid " Click to Tweet"
+msgstr ""
+
+#: inc/th-option/need-help.php:18
+msgid "Create a child theme"
+msgstr ""
+
+#: inc/th-option/need-help.php:19
+msgid "Before modifying theme core files. You should create child theme to make those changes update proof. Please follow this link to create child theme."
+msgstr ""
+
+#: inc/th-option/need-help.php:22
+msgid "Create Child Theme"
+msgstr ""
+
+#: inc/th-option/need-help.php:29
+msgid "Documentation"
+msgstr ""
+
+#: inc/th-option/need-help.php:30
+msgid "Our WordPress Theme is well documented, you can go with our documentation and learn to customize Oneline Lite."
+msgstr ""
+
+#: inc/th-option/need-help.php:31
+msgid " Go to docs"
+msgstr ""
+
+#: inc/th-option/plugin-notice.php:143
+msgid "Install Themehunk Customizer"
+msgstr ""
+
+#: inc/th-option/plugin-notice.php:156
+msgid "Activate Themehunk Customizer"
+msgstr ""
+
+#: inc/th-option/plugin-notice.php:164
+#, php-format
+msgid "Thanks for installing %s, you rock!"
+msgstr ""
+
+#: inc/th-option/plugin-notice.php:165
+msgid "We strongly recommend you to install the Themehunk Customizer plugin. This way you will have access to all section customization options, demo import templates, and many other awesome features."
+msgstr ""
+
+#: inc/th-option/plugin-notice.php:171
+msgid "Why you need Themehunk Customizer?"
+msgstr ""
+
+#: inc/th-option/sidebar.php:4
+msgid "Oneline Premium Theme"
+msgstr ""
+
+#: inc/th-option/sidebar.php:7
+msgid "Pre-made premium templates"
+msgstr ""
+
+#: inc/th-option/sidebar.php:8
+msgid "Oneline Pro is one of the most popular one page themes on WordPress."
+msgstr ""
+
+#: inc/th-option/sidebar.php:9
+msgid "Upgrade To Oneline Premium"
+msgstr ""
+
+#: inc/th-option/sidebar.php:13
+msgid "Why Upgrade?"
+msgstr ""
+
+#: inc/th-option/sidebar.php:14
+msgid "By upgrading to Oneline Premium you will unlock dozen of unique features that will take your website to the next level. See the Comparison table for more details."
+msgstr ""
+
+#: inc/th-option/sidebar.php:15
+msgid "View Oneline Premium Demo"
+msgstr ""
+
+#: inc/th-option/sidebar.php:21
+msgid "Leave us a review"
+msgstr ""
+
+#: inc/th-option/sidebar.php:22
+msgid "We would love to hear your feedback."
+msgstr ""
+
+#: inc/th-option/sidebar.php:23
+msgid "Submit review"
+msgstr ""
+
+#: inc/th-option/sidebar.php:30
+msgid "Have a question, we are happy to help! Get in touch with our support team."
+msgstr ""
+
+#: inc/th-option/sidebar.php:31
+msgid "Submit a Ticket"
+msgstr ""
+
+#: inc/th-option/tab-html.php:18
+msgid "FREE THEME"
+msgstr ""
+
+#: inc/th-option/tab-html.php:22
+msgid "Welcome"
+msgstr ""
+
+#: inc/th-option/tab-html.php:23
+msgid "Recommended Plugin"
+msgstr ""
+
+#: inc/th-option/tab-html.php:24
+msgid "Demo Import"
+msgstr ""
+
+#: inc/th-option/tab-html.php:25
+msgid "Get Child Theme"
+msgstr ""
+
+#: inc/th-option/tab-html.php:26
+msgid "Free Vs Pro"
+msgstr ""
+
+#: inc/th-option/tab-html.php:27
+msgid "Help"
+msgstr ""
+
+#: inc/th-option/tab-html.php:64
+msgid "Click Here To Import Demo Content"
+msgstr ""
+
+#: inc/th-option/tab-html.php:66
+msgid "You need to Install required plugins like- Themehunk Customizer, WooCommerce and One click demo import plugin. After installing required plugins import button will activate."
+msgstr ""
+
+#: inc/th-option/tab-html.php:67
+msgid "Import Demo"
+msgstr ""
+
+#: inc/th-option/th-option.php:17
+msgid "Oneline Lite Options"
+msgstr ""
+
+#: inc/th-option/th-option.php:39
+msgid "Installing Plugin"
+msgstr ""
+
+#: inc/th-option/th-option.php:40
+msgid "Activating"
+msgstr ""
+
+#: inc/th-option/th-option.php:41
+#: inc/th-option/th-option.php:160
+#: inc/th-option/th-option.php:187
+msgid "Activated"
+msgstr ""
+
+#: inc/th-option/th-option.php:42
+msgid "Failed. Please try again."
+msgstr ""
+
+#: inc/th-option/th-option.php:43
+msgid "Home Page Setup"
+msgstr ""
+
+#: inc/th-option/th-option.php:44
+#: inc/th-option/welcome.php:16
+msgid "Home Page Activated"
+msgstr ""
+
+#. translators: %s: theme name.
+#: inc/th-option/th-option.php:59
+#, php-format
+msgid "Welcome To %s Theme"
+msgstr ""
+
+#. translators: %s: theme name.
+#: inc/th-option/th-option.php:62
+#, php-format
+msgid "%s is a versatile one page responsive theme for creating beautiful websites."
+msgstr ""
+
+#. translators: %s: version number.
+#: inc/th-option/th-option.php:64
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: inc/th-option/th-option.php:110
+msgid "Home Page"
+msgstr ""
+
+#: inc/th-option/th-option.php:139
+msgid "No plugin specified"
+msgstr ""
+
+#: inc/th-option/th-option.php:142
+msgid "You are not allowed to activate this plugin."
+msgstr ""
+
+#: inc/th-option/th-option.php:149
+msgid "Plugin Successfully Activated"
+msgstr ""
+
+#: inc/th-option/th-option.php:158
+msgid "View Details"
+msgstr ""
+
+#: inc/th-option/th-option.php:191
+msgid "Install Now"
+msgstr ""
+
+#: inc/th-option/th-option.php:194
+msgid "Activate Now"
+msgstr ""
+
+#: inc/th-option/welcome.php:4
+msgid "1. Install Recommended Plugins"
+msgstr ""
+
+#: inc/th-option/welcome.php:5
+msgid "We highly Recommend to install Themehunk Customizer plugin to get all customization options in Oneline Lite theme. Also install recommended plugins available in recommended tab."
+msgstr ""
+
+#: inc/th-option/welcome.php:8
+msgid "2. Setup Home Page"
+msgstr ""
+
+#: inc/th-option/welcome.php:9
+msgid "To set up the HomePage in Oneline Lite theme, Just follow the below given Instructions."
+msgstr ""
+
+#: inc/th-option/welcome.php:10
+msgid "Go to Wp Dashboard > Pages > Add New > Create a Page using “Home Page Layout” available in Page attribute."
+msgstr ""
+
+#: inc/th-option/welcome.php:11
+msgid "Now go to Settings > Reading > Your homepage displays > A static page (select below) and set that page as your homepage."
+msgstr ""
+
+#: inc/th-option/welcome.php:19
+msgid "Set Home Page"
+msgstr ""
+
+#: inc/th-option/welcome.php:30
+msgid "Go to Doc"
+msgstr ""
+
+#: inc/th-option/welcome.php:42
+msgid "3. Customize Your Website"
+msgstr ""
+
+#: inc/th-option/welcome.php:43
+msgid "Oneline Lite theme support live customizer for home page set up. Everything visible at home page can be changed through customize panel"
+msgstr ""
+
+#: inc/th-option/welcome.php:45
+msgid "Start Customize"
+msgstr ""
+
+#: inc/th-option/welcome.php:51
+msgid "4. Customizer Links"
+msgstr ""
+
+#: inc/th-option/welcome.php:55
+msgid "Upload Logo"
+msgstr ""
+
+#: inc/th-option/welcome.php:57
+#: template/section_woo.php:19
+msgid "Woocommerce"
+msgstr ""
+
+#: inc/th-option/welcome.php:62
+msgid "Theme Options"
+msgstr ""
+
+#: inc/th-option/welcome.php:65
+msgid "Service Section"
+msgstr ""
+
+#: inc/th-option/welcome.php:68
+msgid "Latest Post Section"
 msgstr ""
 
 #: inc/widget.php:5
@@ -749,15 +1157,15 @@ msgid "Primary Sidebar"
 msgstr ""
 
 #: inc/widget.php:7
-msgid "Main sidebar that appears on the left."
+msgid "Main sidebar that appears next to the content."
 msgstr ""
 
 #: inc/widget.php:15
-msgid "Secondry Sidebar"
+msgid "Secondary Sidebar"
 msgstr ""
 
 #: inc/widget.php:17
-msgid "Secondry sidebar that appears on the left."
+msgid "Secondary sidebar that appears next to the content."
 msgstr ""
 
 #: inc/widget.php:25
@@ -792,77 +1200,100 @@ msgstr ""
 msgid "Woocommerce page display"
 msgstr ""
 
-#: index.php:22
+#: index.php:14
 msgid "Blog"
-msgstr ""
-
-#: loop.php:7
-msgid "Permanent Link to"
 msgstr ""
 
 #: loop.php:25
 msgid "READ MORE"
 msgstr ""
 
-#: loop.php:51
+#: loop.php:45
 msgid "sorry no post matched your criteria!"
 msgstr ""
 
-#: search.php:22
+#: patterns/call-to-action.php:3
+msgctxt "Pattern title"
+msgid "Call to action ribbon"
+msgstr ""
+
+#: patterns/call-to-action.php:11
+msgid "Ready to start your project?"
+msgstr ""
+
+#: patterns/call-to-action.php:16
+#: template/section_ribbon.php:30
+msgid "Start here"
+msgstr ""
+
+#: patterns/hero.php:3
+msgctxt "Pattern title"
+msgid "Hero with button"
+msgstr ""
+
+#: patterns/hero.php:11
+msgid "Every Client Deserves an Innovative Product"
+msgstr ""
+
+#: patterns/hero.php:15
+msgid "Use this text to tell visitors what you offer and why it matters."
+msgstr ""
+
+#: patterns/hero.php:20
+msgid "Get it now"
+msgstr ""
+
+#: patterns/services.php:3
+msgctxt "Pattern title"
+msgid "Services in three columns"
+msgstr ""
+
+#: patterns/services.php:10
+msgid "Ideas and Concepts"
+msgstr ""
+
+#: patterns/services.php:11
+msgid "Designs and Interfaces"
+msgstr ""
+
+#: patterns/services.php:12
+msgid "Easy to Use"
+msgstr ""
+
+#: patterns/services.php:16
+msgid "Services"
+msgstr ""
+
+#: patterns/services.php:26
+msgid "Describe this service in one or two short sentences."
+msgstr ""
+
+#. translators: %s: search query.
+#: search.php:14
 #, php-format
 msgid "Search Results for : %s"
 msgstr ""
 
-#: searchform.php:3
+#: searchform.php:11
 msgctxt "placeholder"
 msgid "Search"
 msgstr ""
 
-#: searchform.php:4
+#: searchform.php:12
 msgctxt "text"
 msgid "Search"
 msgstr ""
 
-#: template/section_blog.php:17
+#. Template Name of the theme
+#: siteorigin-page.php:3
+msgid "Page Builder Template"
+msgstr ""
+
+#: template/section_blog.php:18
 msgid "Latest Post"
 msgstr ""
 
-#: template/section_ribbon.php:33
-msgid "Start here"
-msgstr ""
-
-#: template/section_slider.php:15 template/section_slider.php:34
-#: template/section_slider.php:52
+#: template/section_slider.php:37
+#: template/section_slider.php:55
 msgid "GET IT NOW"
-msgstr ""
-
-#. Theme Name of the plugin/theme
-msgid "Oneline Lite"
-msgstr ""
-
-#. Theme URI of the plugin/theme
-msgid "http://www.themehunk.com/product/oneline-lite-theme/"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid ""
-"Onelinelite is a versatile one page theme for creating beautiful websites. "
-"This theme comes with powerful features which will help you in designing a "
-"wonderful website for any type of niche (Business, Landing page, E-commerce, "
-"Local business, Personal website). It is the most advanced free WordPress "
-"theme available on the web with live customizer. This theme comes with fully "
-"responsive slider with clean and elegant design. Theme supports drag & drop "
-"widget for section content, Woocommerce section to feature your product at "
-"home page and use your site as an online store. Contact section with lead "
-"generation functionality. These all section is supported by our plugin "
-"ThemeHunk customizer. Theme has latest SVG design with will make your site "
-"attractive."
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "ThemeHunk"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "http://www.themehunk.com"
 msgstr ""

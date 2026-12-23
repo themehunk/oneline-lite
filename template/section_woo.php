@@ -1,4 +1,4 @@
-<!-- LATEST POST START-->
+<!-- WOOCOMMERCE SECTION START -->
 <?php 
 if(!oneline_lite_checkbox_filter('woocommerce','section_on_off')) :
 if(class_exists( 'woocommerce' )) :
@@ -10,7 +10,7 @@ $subheading = get_theme_mod('woo_subheading','');
 echo  oneline_lite_svg_enable(); 
 ?>
 </div>
-<section id="woo-section" class="<?php echo svg_active();?>" data-center="background-position: 50% 0px;" data-top-bottom="background-position: 50% -100px;">
+<section id="woo-section" class="<?php echo svg_active();?>" <?php oneline_lite_parallax_data(); ?>>
 <div class="container">
   <div class="page-woo">
       <?php if($heading!=''){ ?>
@@ -35,8 +35,7 @@ echo  oneline_lite_svg_enable();
   </div>
 </div>
 </section>
-</div>
-<!-- LATEST POST END -->
+<!-- WOOCOMMERCE SECTION END -->
 <div class="clearfix"></div>
 <?php endif; ?>
 <?php endif ;?>

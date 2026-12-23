@@ -1,204 +1,125 @@
-
-function openTab(evt, tabName) {
-  // Declare all variables
-  var i, tabcontent, tablinks;
-
-  // Get all elements with class="tabcontent" and hide them
-  tabcontent = document.getElementsByClassName("tabcontent");
-  for (i = 0; i < tabcontent.length; i++) {
-    tabcontent[i].style.display = "none";
-  }
-
-  // Get all elements with class="tablinks" and remove the class "active"
-  tablinks = document.getElementsByClassName("tablinks");
-  for (i = 0; i < tablinks.length; i++) {
-    tablinks[i].className = tablinks[i].className.replace(" active", "");
-  }
-
-  // Show the current tab, and add an "active" class to the button that opened the tab
-  document.getElementById(tabName).style.display = "block";
-  evt.currentTarget.className += " active";
-}
-
-
-(function($){
-
-    THoptionAdmin = {
-        init: function(){
-            this.rPlugins = ['themehunk-customizer'];
-
-            this._bind();
-            this._importActiveBtn();
-        },
-
-        _loaderActive: function($class,$message = "Installing") {
-             $class.addClass('updating-message').html($message);
-            $class.removeClass( 'button-primary' ).addClass( 'disabled' );
-        },
-        _homePageSetup: function() {
-            // home page settings
-            $class = jQuery('.default-home');
-            THoptionAdmin._loaderActive($class,"Home Page Setup");
-            var data = {
-                'action': 'default_home',
-                'home': 'saved',
-                'nonce': THAdmin.nonce // Include the nonce here
-            };
-            jQuery.post(ajaxurl, data, function(response) {
-                setTimeout(function() {
-
-                $class.removeClass( 'updating-message disabled' )
-                .css( 'display','none' );
-                jQuery('.alink').css('display','inline-block');
-                               // location.reload(true);
-                }, 1000);
-
-            });
-        },
-      _pluginexists: function(slug) {
-               if(this.rPlugins.indexOf(slug) !== -1){  
-                    THoptionAdmin._importActiveBtn();
-            }   
-        },
-        _importActiveBtn: function() {
-            rPlugins = this.rPlugins;
-            var i=1;
-            rPlugins.forEach(element => {
-                        const activeCheck = document.querySelector('.'+element+'.disabled');
-                        if(activeCheck) {
-                           
-                                var importdemo = jQuery( '.importdemo');
-                                importdemo.removeClass( 'disabled' ).attr('href',THAdmin.oneClickDemo);
-                                importdemo.addClass( 'ztabtn ' );
-                            
-                        }
-                });
-        },
-
-        _installNow: function( event ) {
-             $document   = jQuery(document);
-              var slug = $(this).data('slug'); 
-            var $message = $( '.install-now.'+slug);
-
-                if ( wp.updates.shouldRequestFilesystemCredentials && ! wp.updates.ajaxLocked ) {
-                    wp.updates.requestFilesystemCredentials( event );
-                    $document.on( 'credential-modal-cancel', function() {
-                        var $message = $( '.install-now' );
-
-                        $message.text( wp.updates.l10n.installNow );
-
-                        wp.a11y.speak( wp.updates.l10n.updateCancel, 'polite' );
-                    } );
-                }
-                 wp.updates.installPlugin( {
-                    slug:  $message.data('slug'),
-                    init:  $message.data('init'),
-                } );
-        },
-        /*
-         * Plugin Installation Error.
-         */
-        _installError: function( event, response ){
-            var $card = jQuery( '.install-now');
-            $card.removeClass( 'button-primary' )
-                .addClass( 'disabled' )
-                .html( wp.updates.l10n.installFailedShort );
-                    console.log(response.errorMessage);
-        },
-
-        /**
-         * Installing Plugin
-         */
-        _pluginInstalling: function(event, args){
-            event.preventDefault();
-            var $card = jQuery( '.'+args.slug);
-            var $button = $card.find( '.button-primary' );
-            $button.removeClass( 'install-now button-primary installed button-disabled updated-message' );
-
-            $card.addClass('updating-message').html('Installing Plugin');
-            $button.addClass('already-started');
-        },
-
-        /**
-         * Plugin activation
-         */
-        _activetedPlugin: function(event, args){
-                event.preventDefault();
-                var $card = jQuery( '.'+args.slug);
-                THoptionAdmin._activePluginHomepage(args.slug,$card.data('init'));
-        },
-        /**
-         * Plugin & Homepage Activation
-         */
-        _activePluginHomepage: function($slug,$init){
-            var $message = jQuery( '.'+$slug);
-                $message.removeClass( 'install-now button-primary installed button-disabled updated-message' )
-                .addClass('updating-message')
-                .html($message.data('msg'));
-
-            $.ajax({
-                url  : ajaxurl,
-                type : 'POST',
-
-                data : {
-                    action : 'th_activeplugin',
-                    init   :  $init,
-                    slug   :  $slug,
-                    nonce  : THAdmin.nonce // ✅ add nonce
-                }
-            }).done(function ( response ){
-            	if( response.success) {
-                 $message.removeClass( 'button-primary updating-message' )
-                .addClass( 'disabled' )
-                .html( 'Activated');
-                    THoptionAdmin._pluginexists($slug); //import butoon check
-
-					} else {
-
-						$message.removeClass( 'updating-message' );
-
-					}
-
-            });
-        },
-        /**
-         * Plugin activation
-         */
-        _activePlugin: function(event){
-                var $button = jQuery( event.target ),
-                $init   = $button.data( 'init' ),
-                $slug   = $button.data( 'slug' );
-                THoptionAdmin._activePluginHomepage($slug,$init);
-            },
-        _bind: function(){               
-            $( document ).on('click'                     , '.default-home', THoptionAdmin._homePageSetup);
-            $( document ).on('click'                     , '.install-now', THoptionAdmin._installNow);
-            $( document ).on('click'                     , '.activate-now', THoptionAdmin._activePlugin);
-            $( document ).on('wp-plugin-install-error'   , THoptionAdmin._installError);
-            $( document ).on('wp-plugin-installing'      , THoptionAdmin._pluginInstalling);
-            $( document ).on('wp-plugin-install-success' , THoptionAdmin._activetedPlugin);  
-        },
-
-
-};
-THoptionAdmin.init();
 /**
-         * TABS
-         */
-             function _plugins_tabs() {
-                        $('.tabs-list a').click(function(){
-                         $('.panel').hide();
-                         $('.tabs-list a.active').removeClass('active');
-                         $(this).addClass('active');
-                         var panel = $(this).attr('href');
-                         $(panel).fadeIn();
-                         return false;  // prevents link action
-                          });  // end click
-                         $('.tabs-list a:first').click();
-               
-        }
-             $(document).ready(function() {
-            _plugins_tabs();
-             });
+ * Oneline Lite options page: tabs, plugin installation and home page setup.
+ */
+( function( $, admin ) {
+	'use strict';
 
-})(jQuery);
+	var i18n = admin.i18n;
+
+	/* Tabs. The open tab is kept in the URL hash, so a reload returns to it. */
+	function openTab( $tab ) {
+		$( '.tablinks' ).removeClass( 'active' ).attr( { 'aria-selected': 'false', tabindex: '-1' } );
+		$tab.addClass( 'active' ).attr( { 'aria-selected': 'true', tabindex: '0' } );
+		$( '.tabcontent' ).hide();
+		$( '#' + $tab.attr( 'aria-controls' ) ).show();
+	}
+
+	function initTabs() {
+		var $tabs = $( '.tablinks' );
+		var $current = $tabs.filter( function() {
+			return '#' + $( this ).attr( 'aria-controls' ) === window.location.hash;
+		} );
+
+		openTab( $current.length ? $current : $tabs.first() );
+
+		$tabs.on( 'click', function() {
+			openTab( $( this ) );
+			window.history.replaceState( null, '', '#' + $( this ).attr( 'aria-controls' ) );
+		} ).on( 'keydown', function( event ) {
+			var step = { ArrowRight: 1, ArrowLeft: -1 }[ event.key ];
+			if ( step ) {
+				event.preventDefault();
+				$tabs.eq( ( $tabs.index( this ) + step + $tabs.length ) % $tabs.length ).trigger( 'focus' ).trigger( 'click' );
+			}
+		} );
+	}
+
+	/* The demo import button works once the ThemeHunk Customizer plugin is active. */
+	function enableImport() {
+		if ( $( '.actbtn.disabled[data-slug="themehunk-customizer"]' ).length ) {
+			$( '.importdemo' ).removeClass( 'disabled' ).addClass( 'ztabtn' ).attr( 'href', admin.oneClickDemo );
+		}
+	}
+
+	function buttons( slug ) {
+		return $( '.actbtn' ).filter( function() {
+			return $( this ).data( 'slug' ) === slug;
+		} );
+	}
+
+	function setBusy( $button, text ) {
+		$button.addClass( 'updating-message' ).prop( 'disabled', true ).text( text );
+	}
+
+	function setFailed( $button, message ) {
+		$button.removeClass( 'updating-message' ).prop( 'disabled', false ).text( i18n.failed );
+		if ( message ) {
+			$button.attr( 'title', message );
+			window.wp.a11y.speak( message, 'assertive' );
+		}
+	}
+
+	function activatePlugin( slug ) {
+		var $button = buttons( slug );
+		setBusy( $button, i18n.activating );
+		$.post( admin.ajaxurl, {
+			action: 'oneline_lite_activate_plugin',
+			init: $button.data( 'init' ),
+			nonce: admin.nonce
+		} ).done( function( response ) {
+			if ( ! response || ! response.success ) {
+				setFailed( $button, response && response.data && response.data.message );
+				return;
+			}
+			$button.removeClass( 'updating-message install-now activate-now button-primary' ).addClass( 'disabled' ).text( i18n.activated );
+			enableImport();
+		} ).fail( function() {
+			setFailed( $button );
+		} );
+	}
+
+	function installPlugin( event ) {
+		var slug = $( this ).data( 'slug' );
+		var updates = window.wp.updates;
+
+		event.preventDefault();
+		if ( updates.shouldRequestFilesystemCredentials && ! updates.ajaxLocked ) {
+			updates.requestFilesystemCredentials( event );
+		}
+		setBusy( buttons( slug ), i18n.installing );
+		updates.installPlugin( {
+			slug: slug,
+			success: function() {
+				buttons( slug ).removeClass( 'install-now' ).addClass( 'activate-now' );
+				activatePlugin( slug );
+			},
+			error: function( response ) {
+				setFailed( buttons( slug ), response.errorMessage );
+			}
+		} );
+	}
+
+	function setupHomePage() {
+		var $button = $( this );
+		setBusy( $button, i18n.homeSetup );
+		$.post( admin.ajaxurl, { action: 'oneline_lite_default_home', nonce: admin.nonce } ).done( function( response ) {
+			if ( response && response.success ) {
+				$button.removeClass( 'updating-message default-home' ).text( i18n.homeDone );
+			} else {
+				setFailed( $button, response && response.data && response.data.message );
+			}
+		} ).fail( function() {
+			setFailed( $button );
+		} );
+	}
+
+	$( function() {
+		initTabs();
+		enableImport();
+		$( document ).on( 'click', '.default-home', setupHomePage );
+		$( document ).on( 'click', '.actbtn.install-now', installPlugin );
+		$( document ).on( 'click', '.actbtn.activate-now', function() {
+			activatePlugin( $( this ).data( 'slug' ) );
+		} );
+	} );
+}( jQuery, window.THAdmin ) );

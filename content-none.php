@@ -9,7 +9,7 @@
 ?>
 <div class="no-results not-found">
 	<div class="page-nothing">
-		<h1><?php _e( 'Nothing Found !', 'oneline-lite' ); ?></h1>
+		<h2><?php _e( 'Nothing Found !', 'oneline-lite' ); ?></h2>
 		<?php if ( is_home() && current_user_can( 'publish_posts' ) ) : ?>
 		<p><?php printf( __( 'Ready to publish your first post? <a href="%1$s">Get started here</a>.', 'oneline-lite' ), esc_url( admin_url( 'post-new.php' ) ) ); ?></p>
 		<?php elseif ( is_search() ) : ?>

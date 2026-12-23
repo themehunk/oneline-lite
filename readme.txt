@@ -2,8 +2,8 @@
 Contributors: ThemeHunk
 Tags: wide-blocks, block-patterns, block-styles, editor-style, right-sidebar, custom-menu, translation-ready,blog,portfolio,two-columns,custom-logo,theme-options,threaded-comments	
 Requires PHP: 5.5
-Tested up to: 7.0
-Stable tag: 6.7.2
+Tested up to: 7.2
+Stable tag: 6.8.0
 License: GPLv3 or later
 License URL: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -26,12 +26,39 @@ Yes, all our theme works on multisite.
 
 == Changelog ==
 
+= 6.8.0 =
+* New: "Layout & Typography" options in the Customizer with live preview: container width, page banner height, content padding, body and heading font, desktop and mobile text size, link color and button radius. Font, text size, link color and button options also apply in the block editor.
+* New: Page Banner Image option for inner pages.
+* New: Page layout, header layout, sticky header, animation, back to top, SVG, parallax, copyright and theme color options are available without the ThemeHunk Customizer plugin.
+* New: Block patterns (hero, services, call to action), block styles and a theme color palette for the block editor.
+* New: Product gallery zoom, lightbox and slider for WooCommerce.
+* Fix: "Set Home Page" used a template that does not exist, and showed the home page as active when it was not.
+* Fix: Theme AJAX action names clashed with Lead Form Builder and blocked plugin activation from its screens.
+* Fix: Default shop filters overwrote existing WooCommerce widgets and came back after the shop sidebar was emptied. They are now added once.
+* Fix: Header image was never shown on posts and pages without a featured image.
+* Fix: Social icon settings were not reachable without the ThemeHunk Customizer plugin. X (Twitter) URL had no live preview.
+* Fix: Invalid HTML in the contact and WooCommerce home page sections, blog list and related posts.
+* Fix: Contact address heading was not printed. Testimonial speed setting was ignored.
+* Fix: Menu links on the home page and menu handlers after resizing the window.
+* Fix: Logo was missing in the split header when the site title is shown.
+* Fix: Home page excerpts were empty or broken for languages without spaces.
+* Fix: Missing editor stylesheets. The block editor now shows the theme fonts and headings.
+* Fix: Menu links were not readable over the banner of posts, pages and archives.
+* Fix: Deprecated jQuery event methods replaced in the theme script.
+* Fix: Guest notice in the WooCommerce checkout block was covered by the contact section background.
+* Fix: "Proceed to Checkout" text was not readable in the cart block. Neutral colors for the classic checkout payment box.
+* Security: Escaping, capability and nonce checks reviewed in the options page, notices, Customizer and home page sections.
+* Accessibility: Zoom is allowed on mobile, landmarks, skip link target, menu button and submenu buttons with keyboard support, link names, comment and search labels, text contrast and reduced motion.
+* SEO: One main heading per page and complete breadcrumb schema.
+* Performance: Slider, animation and parallax files load only where they are used, WOFF2 fonts, minified libraries, deferred scripts, smaller blog images and no fixed delay for the site loader.
+* Update: Child theme notice is shown on the Dashboard and Themes screens only and is dismissed per user.
+* Removed: Unused files (js/oneclick-demo-import.js, css/admin.css, css/scrollToTop.css, font/font.css, editor.css, blog.php).
+
 = 6.7.2 =
 * Update: Style Improved.
 * Update: Recommended plugins updated.
 
 = 6.7.1 =
-* Update: WordPress 7.0 compatibility fixes applied.
 * Fix: Deprecated bloginfo('pingback_url') replaced with conditional pingback link.
 * Fix: Deprecated comments_popup_link() replaced with get_comments_link() and get_comments_number_text().
 * Fix: Deprecated get_background_color() replaced with get_theme_mod('background_color').
@@ -46,14 +73,10 @@ Yes, all our theme works on multisite.
 * Improvement: Post title, date meta, READ MORE button, post meta row and social share strip design improved.
 * Improvement: READ MORE button uses theme accent color (#D4B068) for border and hover state.
 * Improvement: Post image hover changed from grayscale to smooth scale zoom.
-* Update: Tested up to WordPress 7.0.
 
 = 6.7 =
 Update: Copyright license updated.
 Update: Patch stack issues resolved. th_activeplugin() and default_home() function modified with ajax nonce verification.
-
-= 6.6 =
-Update: Tested with WordPress 6.8 and style updated.
 
 = 6.5 =
 Update: Screenshot updated with cco license.
@@ -63,7 +86,6 @@ Update: Screenshot updated.
 Update: Text conditional issue resolved.
 
 = 6.3 =
-Update: Theme tested with WordPress 6.7.
 Update: Theme option updated.
 * New: Vayu Blocks added in recommended plugins.
 * New: Theme added in new imprter.
@@ -84,7 +106,6 @@ Update: Style Improved.
 
 = 1.5.9 =
 * Style improved.
-* Theme tested with WOrdPress 6.1.
 
 = 1.5.8 =
 * Style issue fixd.
@@ -262,12 +283,8 @@ Update: Style Improved.
 Initial release
 
 == Upgrade Notice ==
-= 6.7.1 =
-WordPress 7.0 compatibility fixes, Font Awesome 5 icon improvements, site loader, plugin notice, and post design enhancements.
-
-= 6.6 =
-Update: Tested with WordPress 6.8 and style updated.
-
+= 6.8.0 =
+Bug fixes, accessibility, security and performance improvements, new layout and typography options. Existing settings are kept.
 
 
 == Resources ==
