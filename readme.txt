@@ -1,7 +1,7 @@
 === Theme: Oneline Lite ===
 Contributors: ThemeHunk
 Tags: wide-blocks, block-patterns, block-styles, editor-style, right-sidebar, custom-menu, translation-ready,blog,portfolio,two-columns,custom-logo,theme-options,threaded-comments	
-Requires PHP: 5.5
+Requires PHP: 7.4
 Tested up to: 7.2
 Stable tag: 6.8.0
 License: GPLv3 or later
@@ -52,6 +52,7 @@ Yes, all our theme works on multisite.
 * SEO: One main heading per page and complete breadcrumb schema.
 * Performance: Slider, animation and parallax files load only where they are used, WOFF2 fonts, minified libraries, deferred scripts, smaller blog images and no fixed delay for the site loader.
 * Update: Child theme notice is shown on the Dashboard and Themes screens only and is dismissed per user.
+* Update: Requires PHP 7.4 or later.
 * Removed: Unused files (js/oneclick-demo-import.js, css/admin.css, css/scrollToTop.css, font/font.css, editor.css, blog.php).
 
 = 6.7.2 =
