@@ -1,18 +1,22 @@
 <?php
 /**
- * all file includeed
+ * Load all theme modules.
  *
- * @param  
- * @return mixed|string
+ * @package Oneline Lite
  */
-	require_once( trailingslashit( get_template_directory() ) . '/inc/widget.php' );
-	require_once( trailingslashit( get_template_directory() ) . '/inc/breadcrumb.php' );
-	require_once( trailingslashit( get_template_directory() ) . '/inc/static-function.php' );
-	//customizer
-	require_once( trailingslashit( get_template_directory() ) . '/customizer/customizer.php' );
-	require_once( trailingslashit( get_template_directory() ) . '/customizer/pro-button/class-customize.php' );
-	include( trailingslashit( get_template_directory() ) . '/inc/th-option/th-option.php' );
-	include( trailingslashit( get_template_directory() ) . '/inc/th-option/child-notify.php' );
-	include( trailingslashit( get_template_directory() ) . '/inc/th-option/plugin-notice.php' );
 
-	?>
+$oneline_lite_dir = trailingslashit( get_template_directory() );
+
+require_once $oneline_lite_dir . 'inc/widget.php';
+require_once $oneline_lite_dir . 'inc/breadcrumb.php';
+require_once $oneline_lite_dir . 'inc/static-function.php';
+require_once $oneline_lite_dir . 'inc/blocks.php';
+require_once $oneline_lite_dir . 'customizer/customizer.php';
+require_once $oneline_lite_dir . 'customizer/options.php';
+require_once $oneline_lite_dir . 'customizer/pro-button/class-customize.php';
+
+if ( is_admin() ) {
+	require_once $oneline_lite_dir . 'inc/th-option/th-option.php';
+	require_once $oneline_lite_dir . 'inc/th-option/child-notify.php';
+	require_once $oneline_lite_dir . 'inc/th-option/plugin-notice.php';
+}

@@ -500,3 +500,13 @@ display: flex;
     color:#fff;
     background-color: #000000;
     }
+/* Tabs are buttons. */
+.th-option-bottom-hdr { flex-wrap: wrap; }
+button.tablinks { background: none; border: 0; font-size: inherit; line-height: inherit; }
+button.tablinks:focus-visible { outline: 2px solid #2271b1; outline-offset: -2px; }
+.th-dashboard .content.free-pro .table { max-width: 100%; }
+@media screen and (max-width: 782px) {
+    .tab-left, .sidebar-wrap { width: 100%; }
+    .content-wrap .main { flex-direction: column; }
+    .th-option-bottom-hdr .tablinks { padding: 12px; }
+}

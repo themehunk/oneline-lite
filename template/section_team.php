@@ -9,7 +9,7 @@ if( shortcode_exists( 'themehunk-customizer-oneline-lite' ) ) {
 <?php
 echo oneline_lite_svg_enable();
 ?>
-<section id="team" class="<?php echo svg_active();?>" data-center="background-position: 50% 0px;" data-top-bottom="background-position: 50% -100px;">
+<section id="team" class="<?php echo svg_active();?>" <?php oneline_lite_parallax_data(); ?>>
     <div class="container">
         <div class="page-team">
                <?php if($heading!=''){ ?>

@@ -73,7 +73,7 @@ final class Oneline_Lite_Pro_Button_Customize {
 				array(
 					'title'    => esc_html__( 'Unlock Pro Features', 'oneline-lite' ),
 					'pro_text' => esc_html__( 'Go Pro',         'oneline-lite' ),
-					'pro_url'  => '//themehunk.com/product/oneline-single-page-wordpress-theme/',
+					'pro_url'  => 'https://themehunk.com/product/oneline-single-page-wordpress-theme/',
 					'priority' => 1,
 				)
 			)
@@ -85,7 +85,7 @@ final class Oneline_Lite_Pro_Button_Customize {
 				array(
 					'title'    => esc_html__( 'View Documentation', 'oneline-lite' ),
 					'pro_text' => esc_html__( 'View Docs',         'oneline-lite' ),
-					'pro_url'  => '//www.themehunk.com/docs/oneline-lite-theme/',
+					'pro_url'  => 'https://www.themehunk.com/docs/oneline-lite-theme/',
 					'priority' => 2,
 				)
 			)
@@ -101,9 +101,9 @@ final class Oneline_Lite_Pro_Button_Customize {
 	 */
 	public function enqueue_control_scripts() {
 
-		wp_enqueue_script( 'oneline-lite-customize-controls', trailingslashit( get_template_directory_uri() ) . 'customizer/pro-button/customize-controls.js', array( 'customize-controls' ) );
+		wp_enqueue_script( 'oneline-lite-customize-controls', trailingslashit( get_template_directory_uri() ) . 'customizer/pro-button/customize-controls.js', array( 'customize-controls' ), ONELINE_LITE_VERSION, true );
 
-		wp_enqueue_style( 'oneline-lite-customize-controls', trailingslashit( get_template_directory_uri() ) . 'customizer/pro-button/customize-controls.css' );
+		wp_enqueue_style( 'oneline-lite-customize-controls', trailingslashit( get_template_directory_uri() ) . 'customizer/pro-button/customize-controls.css', array(), ONELINE_LITE_VERSION );
 	}
 }
 

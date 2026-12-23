@@ -22,7 +22,7 @@ if ( post_password_required() ) { ?>
      <?php if ( have_comments() ) : ?>
      <div class="post-info" id="comments">
                      <h2>
-     <?php comments_number(__('No Comments&hellip;', 'oneline-lite'), __('One Comments...', 'oneline-lite'),  __('% Comments&hellip;', 'oneline-lite') ); ?></h2>
+     <?php comments_number(__('No Comments&hellip;', 'oneline-lite'), __('One Comment', 'oneline-lite'),  __('% Comments&hellip;', 'oneline-lite') ); ?></h2>
      </div>
      <ol class="commentlist">
           <?php wp_list_comments(); ?>
@@ -47,7 +47,7 @@ if ( post_password_required() ) { ?>
           echo "<div id='comments_pagination'>";
                paginate_comments_links(array('prev_text' => '&laquo;', 'next_text' => '&raquo;'));
           echo "</div>";
-     $custom_comment_field = '<p class="comment-form-comment"><textarea id="comment" name="comment" cols="45" rows="8" aria-required="true"></textarea></p>';  //label removed for cleaner layout
+     $custom_comment_field = '<p class="comment-form-comment"><label for="comment" class="screen-reader-text">' . esc_html__( 'Comment', 'oneline-lite' ) . '</label><textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required></textarea></p>';
           comment_form(array(
                'comment_field'               => $custom_comment_field,
                'comment_notes_after'         => '',

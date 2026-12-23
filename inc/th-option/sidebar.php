@@ -5,13 +5,13 @@
             </h3>
             <p>
             <b><?php _e('Pre-made premium templates','oneline-lite'); ?> </b><br>
-            <?php _e('Oneline Pro is one of the most popular eCommerce theme on WordPress.','oneline-lite'); ?> </p>
+            <?php _e('Oneline Pro is one of the most popular one page themes on WordPress.','oneline-lite'); ?> </p>
                 <center><a class="button ztabtn" target="_blank" href="https://themehunk.com/product/oneline-single-page-wordpress-theme/"><?php _e('Upgrade To Oneline Premium','oneline-lite'); ?> </a></center>
             </div>
             <hr>
             <div class="section">
                 <h3><?php _e('Why Upgrade?','oneline-lite'); ?></h3>
-                <p><?php _e('Upgrading to Big Store Premium you will unlock dozen of unique features that will take your website to the next level. See the Comparison table for more details.','oneline-lite'); ?> </p>
+                <p><?php _e('By upgrading to Oneline Premium you will unlock dozen of unique features that will take your website to the next level. See the Comparison table for more details.','oneline-lite'); ?> </p>
                  <center><a class="button button-primary" target="_blank" href="https://themehunk.com/product/oneline-single-page-wordpress-theme/#tabfix"><?php _e('View Oneline Premium Demo','oneline-lite'); ?> </a></center>
 
             </div>

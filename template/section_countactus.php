@@ -11,17 +11,12 @@ $contactus_shortcode = get_theme_mod('contactus_shortcode','[lead-form form-id=1
   <?php
   echo  oneline_lite_svg_enable();
   ?>
-  <section id="contact" class="<?php echo svg_active();?>" data-center="background-position: 50% 0px;" data-top-bottom="background-position: 50% -100px;" >
+  <section id="contact" class="<?php echo svg_active();?>" <?php oneline_lite_parallax_data(); ?> >
     <div class="container">
       <div class="page-contact">
-        <?php if($heading!=''){ ?>
-        <h2 class="cnt-main-heading wow thunk-fadeInLeft" data-wow-delay="0s"><?php echo esc_html($heading); ?></h2>
-        <?php } else { ?>
-        <h2 class="cnt-main-heading wow thunk-fadeInLeft" data-wow-delay="0s"><?php 
-                if( shortcode_exists( 'themehunk-customizer-oneline-lite' ) ) {
-
-        echo do_shortcode("[themehunk-customizer-oneline-lite did='333']"); ?></h2>
-        <?php } } ?>
+        <?php if ( '' !== $heading || shortcode_exists( 'themehunk-customizer-oneline-lite' ) ) { ?>
+        <h2 class="cnt-main-heading wow thunk-fadeInLeft" data-wow-delay="0s"><?php echo '' !== $heading ? esc_html( $heading ) : do_shortcode( "[themehunk-customizer-oneline-lite did='333']" ); ?></h2>
+        <?php } ?>
         <?php if($subheading!=''){ ?>
         <p class="cnt-sub-heading wow thunk-fadeInLeft" data-wow-delay="0s"><?php echo esc_html($subheading); ?></p>
         <?php } else {                 
@@ -35,12 +30,10 @@ $contactus_shortcode = get_theme_mod('contactus_shortcode','[lead-form form-id=1
             <div class="add-heading"><h3><?php echo esc_html($addresshead); ?></h3></div>
             <?php } else {            
              if( shortcode_exists( 'themehunk-customizer-oneline-lite' ) ) { ?>
-            <div class="add-heading"><h3><?php                 
-            do_shortcode("[themehunk-customizer-oneline-lite did='444']");  ?>
-           </h3></div>
+            <div class="add-heading"><h3><?php echo do_shortcode( "[themehunk-customizer-oneline-lite did='444']" ); ?></h3></div>
             <?php }  } ?>
             <?php if($address!=''){ ?>
-            <p><?php echo esc_html($address); ?></p>
+            <p><?php echo nl2br( esc_html( $address ) ); ?></p>
             <?php } else { ?>
             <p><?php 
                 if( shortcode_exists( 'themehunk-customizer-oneline-lite' ) ) {
@@ -57,7 +50,6 @@ $contactus_shortcode = get_theme_mod('contactus_shortcode','[lead-form form-id=1
         </div>
       </div>
     </div>
-  </div>
 </section>
 </div>
 <div class="clearfix"></div>

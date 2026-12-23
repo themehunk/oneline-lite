@@ -4,17 +4,17 @@ function oneline_lite_widgets_init() {
 register_sidebar(array(
 'name' => __('Primary Sidebar', 'oneline-lite'),
 'id' => 'primary-sidebar',
-'description' => __('Main sidebar that appears on the left.', 'oneline-lite'),
+'description' => __('Main sidebar that appears next to the content.', 'oneline-lite'),
 'before_widget' => '<div class="sidebar-inner-widget">',
 'after_widget' => '</div><div class="clearfix"></div>',
 'before_title' => '<h4 class="widgettitle"><span class="widget-hr">',
 'after_title' => '</span></h4>',
 ));
-// Area , located below the Secondry Widget Area in the sidebar. Empty by default.
+// Area , located below the Secondary Widget Area in the sidebar. Empty by default.
 register_sidebar(array(
-'name' => __('Secondry Sidebar', 'oneline-lite'),
+'name' => __('Secondary Sidebar', 'oneline-lite'),
 'id' => 'secondary-sidebar',
-'description' => __('Secondry sidebar that appears on the left.', 'oneline-lite'),
+'description' => __('Secondary sidebar that appears next to the content.', 'oneline-lite'),
 'before_widget' => '<div class="sidebar-inner-widget">',
 'after_widget' => '</div><div class="clearfix"></div>',
 'before_title' => '<h4 class="widgettitle"><span class="widget-hr">',

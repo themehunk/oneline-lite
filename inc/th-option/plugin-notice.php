@@ -192,6 +192,9 @@ class Oneline_Lite_Plugin_Notice {
 
 	public function dismiss_notice() {
 		check_ajax_referer( 'oneline_lite_dismiss_notice', 'nonce' );
+		if ( ! current_user_can( 'install_plugins' ) ) {
+			wp_die( -1, 403 );
+		}
 		update_user_meta( get_current_user_id(), self::NOTICE_META, true );
 		wp_die();
 	}

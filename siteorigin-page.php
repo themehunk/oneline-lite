@@ -1,10 +1,10 @@
 <?php
 /**
-* Template Name:Page Builder Template
+* Template Name: Page Builder Template
 */
 get_header(); ?>
 <div id="blank-page" class="clearfix">
-<div class="content">
+<div class="content" id="content" role="main" tabindex="-1">
 		<?php if (have_posts()) : while (have_posts()) : the_post();?>
 		<?php the_content(); ?>
 		<?php

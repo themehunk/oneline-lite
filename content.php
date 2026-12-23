@@ -31,19 +31,12 @@
 		) );
 ?>
 <div class="post-meta">
-	<span class="post-comment"><a href="<?php comments_link(); ?>" title=""><?php comments_number(__('No Comments', 'oneline-lite'), __('One Comment', 'oneline-lite'),  __('% Comments', 'oneline-lite') ); ?></a></span>
+	<span class="post-comment"><a href="<?php comments_link(); ?>"><?php comments_number(__('No Comments', 'oneline-lite'), __('One Comment', 'oneline-lite'),  __('% Comments', 'oneline-lite') ); ?></a></span>
 	<span class="post-author">
 		<?php the_author_posts_link(); ?>
 	</span>
 </div>
 <div class="post-bottom-strip">
-	<div class="post-social-icon">
-		<div class="post-social-meta">
-			<?php 
-                  if( shortcode_exists( 'themehunk-customizer-social' ) ) {
-                    echo do_shortcode("[themehunk-customizer-social]");
-                   } ?>
-		</div>
-	</div>
+	<?php oneline_lite_social_share(); ?>
 </div>
 </article>

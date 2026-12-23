@@ -2,26 +2,15 @@
 if(!oneline_lite_checkbox_filter('slider','section_on_off')) :  
 if( shortcode_exists( 'themehunk-customizer-oneline-lite' ) ) { 
 $bnt_style = get_theme_mod('slidr_button','default'); 
-$oneline_plx = get_theme_mod('parallax_opt');
-if($oneline_plx =='' || $oneline_plx =='0'){  
-$prlx_class = 'parallax-lite';
-$prlx_data_center = 'background-position: 50% 0px';
-$prlx_top_bottom = 'background-position: 50% -100px;';
-}else{
-$prlx_class = ''; 
-$prlx_data_center = '';
-$prlx_top_bottom =''; 
-}  
 $first_slider_image =  get_template_directory_uri() . '/images/slider.jpeg'; // fallback image   
 ?>
-<input type="hidden" id="txt_slidespeed" value="<?php if (get_theme_mod('oneline_slider_speed','') != '') { echo esc_html((get_theme_mod('oneline_slider_speed'))); } else { ?>3000<?php } ?>"/>
+<input type="hidden" id="txt_slidespeed" value="<?php echo esc_attr( absint( get_theme_mod( 'oneline_slider_speed' ) ) ? absint( get_theme_mod( 'oneline_slider_speed' ) ) : 3000 ); ?>"/>
 <div id="slider-div">
     <div id="page-top" class="slider">  
-        <div class="flexslider <?php echo $prlx_class;?> <?php echo $bnt_style;?>">
+        <div class="flexslider <?php echo oneline_lite_parallax_enabled() ? 'parallax-lite ' : ''; ?><?php echo esc_attr( $bnt_style ); ?>">
             <ul class="slides">
                 <!-- #1 Slider -->
-                <li data-center="<?php echo esc_attr( $prlx_data_center );?>"
-  data-top-bottom="<?php echo esc_attr($prlx_top_bottom);?>" style="background:url('<?php echo esc_url(get_theme_mod('first_slider_image',$first_slider_image)); ?>');">
+                <li <?php oneline_lite_parallax_data(); ?> style="background:url('<?php echo esc_url(get_theme_mod('first_slider_image',$first_slider_image)); ?>');">
                     <div class="over-lay">
                         <div class="fs-caption wow thunk-fadeInDown" data-wow-delay="1s">
                             <div class="caption-container" data-center="opacity: 1" data-106-top="opacity: 0" data-anchor-target="#slider-div h2">
@@ -38,8 +27,7 @@ $first_slider_image =  get_template_directory_uri() . '/images/slider.jpeg'; // 
                
                 <!-- #2 Slider -->
                   <?php if (get_theme_mod('second_slider_image','') != '') { ?>
-                <li data-center="<?php echo esc_attr( $prlx_data_center );?>"
-  data-top-bottom="<?php echo esc_attr($prlx_top_bottom);?>"  style="background:url('<?php echo esc_url(get_theme_mod('second_slider_image')); ?>');">
+                <li <?php oneline_lite_parallax_data(); ?>  style="background:url('<?php echo esc_url(get_theme_mod('second_slider_image')); ?>');">
             <div class="over-lay">
              <div class="fs-caption wow thunk-fadeInDown" data-wow-delay="1s">
                   <div class="caption-container" data-center="opacity: 1" data-106-top="opacity: 0" data-anchor-target="#slider-div h2">
@@ -57,8 +45,7 @@ $first_slider_image =  get_template_directory_uri() . '/images/slider.jpeg'; // 
 
                  <!-- #3 Slider -->
                   <?php if (get_theme_mod('third_slider_image','') != '') { ?>
-                <li data-center="<?php echo esc_attr($prlx_data_center);?>"
-  data-top-bottom="<?php echo esc_attr($prlx_top_bottom);?>" style="background:url('<?php echo esc_url(get_theme_mod('third_slider_image')); ?>');">
+                <li <?php oneline_lite_parallax_data(); ?> style="background:url('<?php echo esc_url(get_theme_mod('third_slider_image')); ?>');">
                     <div class="over-lay">
                         <div class="fs-caption wow thunk-fadeInDown" data-wow-delay="1s">
                             <div class="caption-container" data-center="opacity: 1" data-106-top="opacity: 0" data-anchor-target="#slider-div h2">

@@ -1,76 +1,64 @@
 <?php
+/**
+ * Child theme recommendation notice.
+ *
+ * @package Oneline Lite
+ */
+
 // Exit if accessed directly.
-if (!defined('ABSPATH')){
-    exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-if ( ! class_exists( 'ThemeHunk_Child_Notify' ) ){
+if ( ! class_exists( 'ThemeHunk_Child_Notify' ) ) {
 
-class ThemeHunk_Child_Notify{
+	/**
+	 * Shows the notice until the user dismisses it.
+	 */
+	class ThemeHunk_Child_Notify {
 
-    function __construct(){
+		const META = 'oneline_lite_child_notice_dismissed';
 
-		if(isset($_GET['notice-disable']) && $_GET['notice-disable'] == true){
-		add_action('admin_init', array($this,'set_cookie'));
+		/**
+		 * Register hooks.
+		 */
+		public function __construct() {
+			add_action( 'admin_init', array( $this, 'dismiss' ) );
+			add_action( 'admin_notices', array( $this, 'notify' ) );
 		}
 
-
-		if(!isset($_COOKIE['thc_time'])) {
-			 add_action( 'admin_notices', array($this,'notify'));
-
-		}
-
-		if(isset($_COOKIE['thc_time'])) {
-			add_action( 'admin_notices', array($this,'unset_cookie'));
-		}
-
-	}
-
-
-	function set_cookie() { 
- 
-		$visit_time = date('F j, Y  g:i a');
-
-			$cok_time = time()+(86457*30);
- 
-		if(!isset($_COOKIE['thc_time'])) {
- 
-			// set a cookie for 1 year
-		setcookie('thc_time', $cok_time, time()+(86457*30));
-			 
-		}
- 
-	}
-
-		function unset_cookie(){
-
-			$visit_time = time();
-  			$cookie_time = $_COOKIE['thc_time'];
-
-			if ($cookie_time < $visit_time) {
-				setcookie('thc_time', null, strtotime('-1 day'));
+		/**
+		 * Remember the dismissal for the current user.
+		 */
+		public function dismiss() {
+			if ( isset( $_GET['oneline-lite-child-notice'] ) && check_admin_referer( 'oneline_lite_child_notice' ) ) {
+				update_user_meta( get_current_user_id(), self::META, 1 );
+				wp_safe_redirect( remove_query_arg( array( 'oneline-lite-child-notice', '_wpnonce' ) ) );
+				exit;
 			}
+		}
+
+		/**
+		 * Print the notice, only where it is relevant and to users who can act on it.
+		 */
+		public function notify() {
+			$screen = get_current_screen();
+			// "thc_time" is the cookie that earlier versions stored on dismissal.
+			if ( is_child_theme() || ! $screen || ! in_array( $screen->id, array( 'dashboard', 'themes' ), true )
+				|| ! current_user_can( 'install_themes' ) || isset( $_COOKIE['thc_time'] )
+				|| get_user_meta( get_current_user_id(), self::META, true ) ) {
+				return;
+			}
+			$dismiss = wp_nonce_url( add_query_arg( 'oneline-lite-child-notice', 1 ), 'oneline_lite_child_notice' );
+			?>
+			<div class="notice notice-success child-theme-notice" style="position:relative;padding-right:38px">
+				<p><?php esc_html_e( "Child theme inherit the style and functionality of parent theme, you can easily update the parent theme without losing its Customization. That's why we highly recommend you to use Child theme to make your site update proof.", 'oneline-lite' ); ?></p>
+				<p><a href="<?php echo esc_url( 'https://themehunk.com/child-theme/#oneline-lite-child' ); ?>" class="button" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Get Child Theme Now', 'oneline-lite' ); ?></a></p>
+				<a href="<?php echo esc_url( $dismiss ); ?>" class="notice-dismiss" style="text-decoration:none"><span class="screen-reader-text"><?php esc_html_e( 'Dismiss this notice', 'oneline-lite' ); ?></span></a>
+			</div>
+			<?php
+		}
 	}
 
-	function notify(){
-		  $my_theme = wp_get_theme();
-		  $theme =  esc_html( $my_theme->get( 'TextDomain' ) );
-		$display = isset($_GET['notice-disable'])?'none':'block'; 
-		?>
-
-          <div class="notice notice-success is-dismissible child-theme-notice">
-        <p><?php _e( "Child theme inherit the style and functionality of parent theme, you can easily update the parent theme without losing its Customization. That's why we highly recommend you to use Child theme to make your site update proof.", 'oneline-lite' ); ?></p>
-        <a href="<?php echo esc_url('https://themehunk.com/child-theme/#oneline-lite-child'); ?>" class="button" target="_blank"><?php _e('Get Child Theme Now','oneline-lite') ?></a>
-
-        <a href="?notice-disable=1"  class="notice-dismiss dashicons dashicons-dismiss dashicons-dismiss-icon"></a>
-    </div>
-
-
- <?php } 
-
-
+	new ThemeHunk_Child_Notify();
 }
-
-$obj = New ThemeHunk_Child_Notify();
-
- } // if class end ?>
