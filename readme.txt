@@ -3,7 +3,7 @@ Contributors: ThemeHunk
 Tags: wide-blocks, block-patterns, block-styles, editor-style, right-sidebar, custom-menu, translation-ready,blog,portfolio,two-columns,custom-logo,theme-options,threaded-comments	
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 6.8.0
+Stable tag: 6.8.1
 License: GPLv3 or later
 License URL: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -25,6 +25,9 @@ Yes, we have created our theme in such a way that it can support almost all plug
 Yes, all our theme works on multisite.
 
 == Changelog ==
+
+= 6.8.1 =
+* Update: Slider class output simplified to follow the theme review guidelines.
 
 = 6.8.0 =
 * New: "Layout & Typography" options in the Customizer with live preview: container width, page banner height, content padding, body and heading font, desktop and mobile text size, link color and button radius. Font, text size, link color and button options also apply in the block editor.

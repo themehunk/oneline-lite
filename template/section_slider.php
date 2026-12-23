@@ -7,7 +7,7 @@ $first_slider_image =  get_template_directory_uri() . '/images/slider.jpeg'; // 
 <input type="hidden" id="txt_slidespeed" value="<?php echo esc_attr( absint( get_theme_mod( 'oneline_slider_speed' ) ) ? absint( get_theme_mod( 'oneline_slider_speed' ) ) : 3000 ); ?>"/>
 <div id="slider-div">
     <div id="page-top" class="slider">  
-        <div class="flexslider <?php echo oneline_lite_parallax_enabled() ? 'parallax-lite ' : ''; ?><?php echo esc_attr( $bnt_style ); ?>">
+        <div class="flexslider <?php echo esc_attr( ( oneline_lite_parallax_enabled() ? 'parallax-lite ' : '' ) . $bnt_style ); ?>">
             <ul class="slides">
                 <!-- #1 Slider -->
                 <li <?php oneline_lite_parallax_data(); ?> style="background:url('<?php echo esc_url(get_theme_mod('first_slider_image',$first_slider_image)); ?>');">
